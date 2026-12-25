@@ -150,7 +150,31 @@ ol.do-steps li{margin:6px 0}
 details.teacher{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:6px 20px 16px}
 details.teacher summary{cursor:pointer;font-weight:900;font-size:18px;padding:12px 0;min-height:44px}
 footer{color:var(--muted);font-size:14.5px;text-align:center;margin-top:26px}
-@media print{.drop,.hint-btns,.btn,details.teacher{display:none!important}.hint-panel{display:block!important}
+/* ---------- embedded editor ---------- */
+body{overflow-x:hidden}
+[hidden]{display:none!important}
+section.panel.editor-panel{position:relative;left:50%;transform:translateX(-50%);
+  width:min(1440px,calc(100vw - 32px));margin-left:0;margin-right:0}
+.editor-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media(max-width:860px){.editor-steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.editor-steps{grid-template-columns:1fr}}
+.estep{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.estep .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;
+  background:var(--accent);color:#fff;font-weight:900;margin-bottom:6px}
+.estep b{display:block}
+.estep span{color:var(--muted);font-size:15px;line-height:1.55}
+.editor-frame-wrap{display:none;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.editor-frame-wrap.open{display:block}
+.editor-frame-wrap:fullscreen{border:0;border-radius:0}
+.editor-status{padding:10px 16px;background:var(--surface2);color:var(--muted);font-weight:700;font-size:15px}
+.editor-frame-wrap iframe{display:block;width:100%;height:min(80vh,840px);min-height:560px;border:0}
+.editor-frame-wrap:fullscreen iframe{height:100%;min-height:0}
+.editor-placeholder{border:3px dashed var(--accent);border-radius:var(--radius);background:var(--surface2);
+  padding:34px 18px;text-align:center}
+.editor-placeholder .big{font-size:23px;font-weight:900;margin:4px 0}
+.warn-note{background:var(--warn-bg);border:1px solid var(--warn);border-radius:14px;
+  padding:12px 16px;margin-top:14px;font-weight:700}
+@media print{.drop,.hint-btns,.btn,details.teacher,.editor-panel{display:none!important}.hint-panel{display:block!important}
   body{background:#fff}section.panel{box-shadow:none}}
 </style>
 </head>
@@ -159,7 +183,7 @@ footer{color:var(--muted);font-size:14.5px;text-align:center;margin-top:26px}
   <div class="hero">
     <div>
       <h1>你的 Scratch 作品，<br>下一步要改哪裡？</h1>
-      <p class="lead">把你做的 <b>.sb3</b> 檔放上來，這裡會陪你一步一步檢查：先告訴你已經做到的事，再給你下一個挑戰。提示分三層，先自己想一想，真的卡住再打開下一層。</p>
+      <p class="lead">把你做的 <b>.sb3</b> 檔放上來，這裡會陪你一步一步檢查：先告訴你已經做到的事，再給你下一個挑戰。提示分三層，先自己想一想，真的卡住再打開下一層。下方還有內嵌的 Scratch 編輯器，照著提示改好，再檢查一次。</p>
     </div>
     <div class="hero-card" aria-hidden="true">
       <div class="cap">積木長這樣，照顏色和形狀找就對了</div>
@@ -170,7 +194,7 @@ footer{color:var(--muted);font-size:14.5px;text-align:center;margin-top:26px}
   <div class="steps">
     <div class="step"><div class="num">1</div><div><b>選作業</b><span>選你正在做的那一份，或讓系統自己猜。</span></div></div>
     <div class="step"><div class="num">2</div><div><b>上傳 .sb3</b><span>在 Scratch 按「檔案 → 下載到你的電腦」存下來的檔案。</span></div></div>
-    <div class="step"><div class="num">3</div><div><b>看下一步挑戰</b><span>照提示改好，再上傳一次，看看自己進步多少。</span></div></div>
+    <div class="step"><div class="num">3</div><div><b>在編輯器裡修改</b><span>看完挑戰，到下方編輯器改，存檔後再檢查一次。</span></div></div>
   </div>
 
   <section class="panel" aria-labelledby="pickTitle">
@@ -193,6 +217,32 @@ footer{color:var(--muted);font-size:14.5px;text-align:center;margin-top:26px}
 
   <section class="panel" id="result" aria-live="polite"></section>
 
+  <section class="panel editor-panel" id="editorPanel" aria-labelledby="editorTitle">
+    <h2 id="editorTitle">第二步：在編輯器裡修改</h2>
+    <p class="sub">這是內嵌的 Scratch 相容編輯器（TurboWarp），積木、造型、音效都和 Scratch 一樣，存下來的 .sb3 檔也可以拿回 Scratch 開。還沒有作品的人，也可以直接在這裡從頭開始做。</p>
+    <div class="editor-steps">
+      <div class="estep"><span class="n">1</span><b>打開你的作品</b><span id="editorFileHint">把剛才上傳的 .sb3 檔拖進編輯器，或在編輯器按「檔案 → 從你的電腦載入」。</span></div>
+      <div class="estep"><span class="n">2</span><b>照提示修改</b><span>對照上面的挑戰和積木顏色，一次先改一個挑戰就好。改的時候可以按綠旗試玩。</span></div>
+      <div class="estep"><span class="n">3</span><b>存檔</b><span>在編輯器按「檔案 → 儲存到你的電腦」，把改好的 .sb3 存下來。</span></div>
+      <div class="estep"><span class="n">4</span><b>再檢查一次</b><span>把存好的檔案拖回這一頁任何地方（或按下方按鈕選檔），看看完成度進步多少。</span></div>
+    </div>
+    <div class="editor-placeholder" id="editorPlaceholder">
+      <div class="big">Scratch 編輯器</div>
+      <p class="note">編輯器比較大，按下面按鈕才會載入。用電腦或平板、把畫面放橫的會比較好操作。</p>
+      <div class="mt"><button class="btn" type="button" id="openEditorBtn">開啟編輯器</button></div>
+    </div>
+    <div class="editor-frame-wrap" id="editorFrameWrap">
+      <div class="editor-status" id="editorStatus" role="status">編輯器載入中，第一次開啟需要等幾秒鐘…</div>
+      <iframe id="editorFrame" title="Scratch 編輯器（TurboWarp）" allow="autoplay; fullscreen; camera; microphone" allowfullscreen></iframe>
+    </div>
+    <div class="row mt" id="editorTools" hidden>
+      <button class="btn" type="button" id="recheckBtn">改好了，選存好的檔案再檢查</button>
+      <button class="btn secondary" type="button" id="editorFullscreenBtn">編輯器全螢幕</button>
+      <a class="btn secondary" style="text-decoration:none;display:inline-block" href="https://turbowarp.org/editor?locale=zh-tw" target="_blank" rel="noopener">在新分頁開啟編輯器</a>
+    </div>
+    <div class="warn-note">記得：編輯器裡改完一定要按「檔案 → 儲存到你的電腦」。沒有存檔就關掉頁面，修改會不見喔。</div>
+  </section>
+
   <section class="panel" aria-labelledby="chartTitle">
     <h2 id="chartTitle">積木顏色對照表</h2>
     <p class="sub">找積木的祕訣：<b>先找顏色 → 再看形狀 → 最後看文字</b>。在 Scratch 左邊的積木區，顏色相同的積木都住在一起。</p>
@@ -207,7 +257,7 @@ footer{color:var(--muted);font-size:14.5px;text-align:center;margin-top:26px}
 
   <details class="teacher">
     <summary>老師專區：把這一頁放到 GitHub Pages 給學生用</summary>
-    <p>這一頁是純前端網站，學生的 .sb3 檔在學生自己的裝置上分析，不需要伺服器、不用登入，也不會用到任何 AI 用量。放到 GitHub Pages 的方法：</p>
+    <p>這一頁是純前端網站，學生的 .sb3 檔在學生自己的裝置上分析，不需要伺服器、不用登入，也不會用到任何 AI 用量。頁面內嵌的編輯器是 TurboWarp（Scratch 相容編輯器），開啟編輯器需要網路連線；受瀏覽器跨網域限制，上傳的檔案無法自動載入編輯器，學生需把檔案拖進編輯器、改完存檔後再拖回來檢查。放到 GitHub Pages 的方法：</p>
     <ol class="do-steps">
       <li>按下面按鈕，下載這一頁的 <b>index.html</b>。</li>
       <li>在 GitHub 建一個新的 repository（例如 <b>scratch-scaffold</b>），把 index.html 上傳上去。</li>
@@ -999,7 +1049,8 @@ function renderResult(F,a,filename,pct,delta,done,missing){
   }
   html+='<h3 class="mt">加分挑戰（做完基本款再來）</h3><ul class="bonus">'
     +a.bonus.map(function(b){return "<li>"+esc(b)+"</li>";}).join("")+'</ul>'
-    +'<div class="row mt"><button class="btn" type="button" id="againBtn">改好後再上傳一次</button>'
+    +'<div class="row mt"><button class="btn" type="button" id="toEditorBtn">到編輯器裡修改</button>'
+    +'<button class="btn secondary" type="button" id="againBtn">改好後再上傳一次</button>'
     +'<button class="btn secondary" type="button" id="reportBtn">下載我的修改清單</button></div>';
   el.innerHTML=html;
   el.classList.add("show");
@@ -1013,6 +1064,7 @@ function renderResult(F,a,filename,pct,delta,done,missing){
   $("againBtn").addEventListener("click",function(){
     window.scrollTo({top:0,behavior:"smooth"});$("fileInput").click();
   });
+  $("toEditorBtn").addEventListener("click",function(){openEditor(true);});
   $("reportBtn").addEventListener("click",downloadReport);
   el.scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -1071,6 +1123,7 @@ function handleFile(file){
     var project;
     try{project=JSON.parse(text);}catch(e){
       throw new Error("讀不到這個檔案的內容，可能是檔案壞掉了。請在 Scratch 重新下載一次再上傳。");}
+    setEditorFileHint(file.name);
     analyzeProject(project,file.name);
   }).catch(function(err){
     showError(err&&err.message?err.message:"讀取失敗，請再試一次。");
@@ -1120,6 +1173,37 @@ function demoProject(){
   var stage={name:"Stage",isStage:true,costumes:[{name:"背景1"}],sounds:[],variables:{},blocks:{}};
   return{targets:[stage,hammer,mole("地鼠1"),mole("地鼠2"),mole("地鼠3"),mole("地鼠4"),mole("地鼠5")],monitors:[]};
 }
+/* ================= embedded editor ================= */
+var editorOpened=false;
+var EDITOR_URL="https://turbowarp.org/editor?locale=zh-tw";
+function openEditor(scroll){
+  var frame=$("editorFrame");
+  if(!editorOpened){
+    editorOpened=true;
+    var status=$("editorStatus");
+    var loaded=false;
+    frame.addEventListener("load",function(){
+      loaded=true;
+      status.textContent="編輯器好了。把你的 .sb3 檔拖進編輯器，就可以開始修改。";
+      setTimeout(function(){status.hidden=true;},6000);
+    });
+    setTimeout(function(){
+      if(!loaded)status.textContent="編輯器還在載入，請確認網路有連上；如果一直空白，按下方「在新分頁開啟編輯器」試試看。";
+    },20000);
+    frame.src=EDITOR_URL;
+    $("editorPlaceholder").hidden=true;
+    $("editorFrameWrap").classList.add("open");
+    $("editorTools").hidden=false;
+  }
+  if(scroll)$("editorPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function setEditorFileHint(name){
+  var hint=$("editorFileHint");
+  if(!hint)return;
+  hint.textContent=name
+    ?"把剛才檢查的檔案「"+name+"」拖進編輯器，或在編輯器按「檔案 → 從你的電腦載入」選它。"
+    :"把你的 .sb3 檔拖進編輯器，或在編輯器按「檔案 → 從你的電腦載入」。還沒有作品也可以直接在編輯器裡從頭開始做。";
+}
 /* ================= init ================= */
 buildAssignButtons();
 buildStatic();
@@ -1143,7 +1227,23 @@ buildStatic();
     selected="02";
     Array.prototype.forEach.call(document.querySelectorAll(".assign-btn"),function(b){
       b.setAttribute("aria-pressed",String(b.getAttribute("data-code")==="02"));});
+    setEditorFileHint(null);
     analyzeProject(demoProject(),"範例-還沒做完的打地鼠.sb3");
+  });
+  $("openEditorBtn").addEventListener("click",function(){openEditor(false);});
+  $("recheckBtn").addEventListener("click",function(){$("fileInput").click();});
+  $("editorFullscreenBtn").addEventListener("click",function(){
+    var wrap=$("editorFrameWrap");
+    if(wrap.requestFullscreen)wrap.requestFullscreen().catch(function(){});
+  });
+  // drop a saved .sb3 anywhere on the page (outside the editor) to re-check
+  ["dragenter","dragover"].forEach(function(ev){
+    window.addEventListener(ev,function(e){e.preventDefault();});});
+  window.addEventListener("drop",function(e){
+    e.preventDefault();
+    if(e.target&&e.target.closest&&e.target.closest("#drop"))return;
+    var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+    if(f&&/\.sb3$/i.test(f.name))handleFile(f);
   });
   $("downloadPageBtn").addEventListener("click",function(){
     var clone=document.documentElement.cloneNode(true);
@@ -1151,6 +1251,18 @@ buildStatic();
     if(res){res.innerHTML="";res.classList.remove("show");}
     var err=clone.querySelector("#errorBox");
     if(err){err.textContent="";err.classList.remove("show");}
+    var frame=clone.querySelector("#editorFrame");
+    if(frame)frame.removeAttribute("src");
+    var wrap=clone.querySelector("#editorFrameWrap");
+    if(wrap)wrap.classList.remove("open");
+    var ph=clone.querySelector("#editorPlaceholder");
+    if(ph)ph.hidden=false;
+    var tools=clone.querySelector("#editorTools");
+    if(tools)tools.hidden=true;
+    var status=clone.querySelector("#editorStatus");
+    if(status){status.hidden=false;status.textContent="編輯器載入中，第一次開啟需要等幾秒鐘…";}
+    var hint=clone.querySelector("#editorFileHint");
+    if(hint)hint.textContent="把剛才上傳的 .sb3 檔拖進編輯器，或在編輯器按「檔案 → 從你的電腦載入」。";
     var html="<!doctype html>\n"+clone.outerHTML;
     var blob=new Blob([html],{type:"text/html;charset=utf-8"});
     triggerDownload(URL.createObjectURL(blob),"index.html");
