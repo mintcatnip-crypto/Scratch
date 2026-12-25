@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>鷹架學習輔助系統學生版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3fb; --surface:#ffffff; --surface2:#f4f7fd; --ink:#1d2a3a; --muted:#5a6b80;
+  --line:#d7e1ef; --accent:#2f6fd6; --accent-ink:#ffffff; --good:#1e8e4f; --good-bg:#e4f5ea;
+  --warn:#b96a00; --warn-bg:#fff3df; --workspace:#f7f9fc; --shadow:0 10px 28px rgba(31,58,95,.10);
+  --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10161f;--surface:#1a2230;--surface2:#212c3d;--ink:#eef3fa;--muted:#a7b6c9;
+  --line:#31415a;--accent:#5b97ec;--good:#4cc983;--good-bg:#173325;--warn:#ffb84d;--warn-bg:#3a2b12;
+  --workspace:#141c28;--shadow:0 10px 28px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:17px;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:clamp(28px,5.4vw,44px);line-height:1.25;margin:10px 0 8px;font-weight:900;letter-spacing:.01em}
+h2{font-size:clamp(21px,3.6vw,28px);margin:0 0 6px;font-weight:900}
+h3{font-size:19px;margin:0 0 4px;font-weight:800}
+p{margin:6px 0}
+.lead{font-size:18px;color:var(--muted);max-width:44em}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;margin:8px 0 22px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.hero-card{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:18px}
+.hero-card .cap{font-size:14px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 22px}
+@media(max-width:640px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;
+  display:flex;gap:12px;align-items:flex-start}
+.step .num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;
+  font-weight:900;font-size:19px;display:grid;place-items:center}
+.step b{display:block;font-size:17px}
+.step span{color:var(--muted);font-size:15px;line-height:1.5}
+section.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px;margin:0 0 22px}
+.sub{color:var(--muted);margin:0 0 14px}
+.assign-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.assign-btn{appearance:none;border:2px solid var(--line);background:var(--surface2);color:var(--ink);
+  border-radius:14px;padding:14px 10px;min-height:76px;cursor:pointer;font:inherit;text-align:center;
+  transition:border-color .15s,background .15s}
+.assign-btn .code{display:block;font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.08em}
+.assign-btn .name{display:block;font-size:19px;font-weight:900;line-height:1.35}
+.assign-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--good-bg)}
+.assign-btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.drop{margin-top:16px;border:3px dashed var(--accent);border-radius:var(--radius);background:var(--surface2);
+  padding:28px 18px;text-align:center;cursor:pointer;transition:background .15s}
+.drop.drag{background:var(--good-bg)}
+.drop .big{font-size:22px;font-weight:900;margin:4px 0}
+.drop .small{color:var(--muted);font-size:15px}
+.btn{appearance:none;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;
+  font-weight:800;padding:12px 26px;min-height:50px;cursor:pointer;font-size:17px}
+.btn.secondary{background:var(--surface2);color:var(--ink);border:2px solid var(--line)}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mt{margin-top:14px}
+.error{display:none;background:var(--warn-bg);border:1px solid var(--warn);color:var(--ink);
+  border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:700}
+.error.show{display:block}
+/* ---------- Scratch blocks ---------- */
+.blk{display:inline-block;vertical-align:middle;padding:.45em .75em;color:#fff;font-weight:700;
+  border-radius:7px;position:relative;font-size:16px;line-height:1.3;width:max-content;min-width:max-content;
+  white-space:nowrap;box-shadow:inset 0 -3px 0 rgba(0,0,0,.20);background:var(--bc)}
+.blk.dark-text{color:#5b4200}
+.blk.hat{border-radius:20px 20px 7px 7px;padding-top:.65em}
+.blk.cap{border-radius:7px 7px 16px 16px}
+.blk.reporter{border-radius:999px;padding:.32em .8em}
+.blk.boolean{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);
+  padding:.45em 1.35em;box-shadow:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
+.blk .inp{display:inline-block;vertical-align:middle;margin:0 .15em;background:#fff;color:#33475b;border-radius:999px;padding:.02em .6em;font-weight:800;
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.12);white-space:nowrap}
+.blk .flag{color:#3fae4a;font-size:1.15em;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.blk.stack::after,.blk.hat::after{content:"";position:absolute;left:16px;bottom:-5px;width:20px;height:6px;
+  background:var(--bc);border-radius:0 0 5px 5px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.cblk{position:relative}
+.cblk::after{content:"";position:absolute;left:16px;bottom:-5px;width:20px;height:6px;background:var(--bc);
+  border-radius:0 0 5px 5px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.bool-chip{display:inline-block;vertical-align:middle;margin:0 .15em;color:#fff;font-weight:700;padding:.18em 1.05em;
+  clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.blk .slot{background:rgba(255,255,255,.28);border-radius:999px;padding:.02em .6em;font-size:.92em}
+.cblk{display:block;background:var(--bc);border-radius:9px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.20);
+  width:max-content;max-width:100%}
+.stack>.cblk,.cbody>.cblk{min-width:min(320px,100%)}
+.cblk>.chead{padding:.5em .75em;color:#fff;font-weight:700;display:block;white-space:nowrap}
+.cblk.dark-text>.chead{color:#5b4200}
+.cblk>.cbody{margin:0 0 0 20px;background:var(--workspace);border-radius:6px 0 0 6px;padding:10px 10px 12px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:44px}
+.cblk>.cfoot{height:16px}
+.stack{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.workspace{background:var(--workspace);background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);
+  background-size:18px 18px;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto}
+.find-list{display:flex;flex-direction:column;gap:14px;margin:10px 0}
+.find-item{overflow-x:auto;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.find-item .where{font-size:15px;color:var(--muted);font-weight:700;padding-top:8px}
+.cat-dot{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+/* ---------- results ---------- */
+#result{display:none}
+#result.show{display:block}
+.score-row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;width:132px;height:132px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:conic-gradient(var(--good) calc(var(--p)*1%),var(--line) 0)}
+.ring .inner{width:104px;height:104px;border-radius:50%;background:var(--surface);display:grid;place-items:center;
+  text-align:center}
+.ring .pct{font-size:32px;font-weight:900;line-height:1.1}
+.ring .lbl{font-size:13px;color:var(--muted);font-weight:700}
+.bar{height:16px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;background:var(--good);border-radius:999px;transition:width .6s ease}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{background:var(--good-bg);border:1px solid var(--good);border-radius:999px;padding:6px 14px;
+  font-weight:700;font-size:15px}
+.chip::before{content:"✓ ";color:var(--good);font-weight:900}
+.challenge{border:2px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;background:var(--surface)}
+.challenge.first{border-color:var(--warn);background:var(--warn-bg)}
+.challenge .tag{display:inline-block;font-size:13px;font-weight:900;letter-spacing:.06em;color:var(--warn);
+  border:1.5px solid var(--warn);border-radius:999px;padding:1px 10px;margin-bottom:6px}
+.hint-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.hint-btn{appearance:none;font:inherit;font-weight:800;font-size:15px;min-height:46px;padding:8px 18px;
+  border-radius:999px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.hint-btn[aria-expanded="true"]{background:var(--accent);color:#fff}
+.hint-panel{display:none;border-top:1.5px dashed var(--line);margin-top:12px;padding-top:12px}
+.hint-panel.open{display:block}
+.hint-panel .lv{font-weight:900;margin-bottom:4px}
+ol.do-steps{margin:8px 0;padding-left:1.5em}
+ol.do-steps li{margin:6px 0}
+.note{font-size:14.5px;color:var(--muted)}
+.bonus li{margin:6px 0}
+/* ---------- reference ---------- */
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.chart-item{overflow-x:auto;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface2)}
+.chart-item .cat-name{font-weight:900;margin-bottom:8px}
+.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.ov{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface2)}
+.ov ul{margin:6px 0;padding-left:1.25em;font-size:15px}
+.ov a{color:var(--accent);font-weight:700;display:inline-block;padding:6px 0;min-height:36px}
+details.teacher{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:6px 20px 16px}
+details.teacher summary{cursor:pointer;font-weight:900;font-size:18px;padding:12px 0;min-height:44px}
+footer{color:var(--muted);font-size:14.5px;text-align:center;margin-top:26px}
+@media print{.drop,.hint-btns,.btn,details.teacher{display:none!important}.hint-panel{display:block!important}
+  body{background:#fff}section.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>你的 Scratch 作品，<br>下一步要改哪裡？</h1>
+      <p class="lead">把你做的 <b>.sb3</b> 檔放上來，這裡會陪你一步一步檢查：先告訴你已經做到的事，再給你下一個挑戰。提示分三層，先自己想一想，真的卡住再打開下一層。</p>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="cap">積木長這樣，照顏色和形狀找就對了</div>
+      <div class="stack" id="heroStack"></div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div><b>選作業</b><span>選你正在做的那一份，或讓系統自己猜。</span></div></div>
+    <div class="step"><div class="num">2</div><div><b>上傳 .sb3</b><span>在 Scratch 按「檔案 → 下載到你的電腦」存下來的檔案。</span></div></div>
+    <div class="step"><div class="num">3</div><div><b>看下一步挑戰</b><span>照提示改好，再上傳一次，看看自己進步多少。</span></div></div>
+  </div>
+
+  <section class="panel" aria-labelledby="pickTitle">
+    <h2 id="pickTitle">第一步：選作業</h2>
+    <p class="sub">不確定就選「自動判讀」，系統會看角色和積木自己判斷。</p>
+    <div class="assign-grid" id="assignGrid" role="group" aria-label="選擇作業"></div>
+
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="上傳 sb3 檔案">
+      <div class="big">把 .sb3 檔拖到這裡</div>
+      <div class="small">或點這裡選檔案。檔案只在你的裝置上檢查，不會傳出去。</div>
+      <div class="mt"><span class="btn" aria-hidden="true">選擇 .sb3 檔案</span></div>
+    </div>
+    <input type="file" id="fileInput" accept=".sb3" hidden>
+    <div class="row mt">
+      <button class="btn secondary" id="demoBtn" type="button">先用範例作品試試看</button>
+      <span class="note">範例是一份還沒做完的「打地鼠」，可以先看看建議長什麼樣子。</span>
+    </div>
+    <div class="error" id="errorBox" role="alert"></div>
+  </section>
+
+  <section class="panel" id="result" aria-live="polite"></section>
+
+  <section class="panel" aria-labelledby="chartTitle">
+    <h2 id="chartTitle">積木顏色對照表</h2>
+    <p class="sub">找積木的祕訣：<b>先找顏色 → 再看形狀 → 最後看文字</b>。在 Scratch 左邊的積木區，顏色相同的積木都住在一起。</p>
+    <div class="chart-grid" id="chartGrid"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="ovTitle">
+    <h2 id="ovTitle">四份作業重點一覽</h2>
+    <p class="sub">每一份作業要完成的大事都在這裡，點連結可以看老師的作業說明原文。</p>
+    <div class="overview" id="overview"></div>
+  </section>
+
+  <details class="teacher">
+    <summary>老師專區：把這一頁放到 GitHub Pages 給學生用</summary>
+    <p>這一頁是純前端網站，學生的 .sb3 檔在學生自己的裝置上分析，不需要伺服器、不用登入，也不會用到任何 AI 用量。放到 GitHub Pages 的方法：</p>
+    <ol class="do-steps">
+      <li>按下面按鈕，下載這一頁的 <b>index.html</b>。</li>
+      <li>在 GitHub 建一個新的 repository（例如 <b>scratch-scaffold</b>），把 index.html 上傳上去。</li>
+      <li>到該 repo 的 <b>Settings → Pages</b>，Source 選 <b>Deploy from a branch</b>，Branch 選 <b>main</b> 和 <b>/ (root)</b>，按 Save。</li>
+      <li>等一兩分鐘，Pages 會給你一個網址（像 https://你的帳號.github.io/scratch-scaffold/），把網址或 QR code 給學生就能用。</li>
+      <li>之後要更新內容，只要重新下載 index.html、覆蓋上傳到 repo 即可。</li>
+    </ol>
+    <div class="row mt">
+      <button class="btn" id="downloadPageBtn" type="button">下載 index.html（學生版網站）</button>
+      <span class="note">建議用 Chrome 或 Edge 開啟；分析 .sb3 需要較新的瀏覽器。</span>
+    </div>
+  </details>
+
+  <footer>檢查項目依平興國小六上程式語言教學四份作業說明整理。有些看圖案的項目（例如洞口畫得對不對）程式看不出來，請自己再看一次畫面喔。</footer>
+</main>
+<script>
+"use strict";
+/* ================= Scratch block rendering ================= */
+var CAT={
+  motion:{name:"動作",color:"#4C97FF",ex:"移動 [10] 點"},
+  looks:{name:"外觀",color:"#9966FF",ex:"換成 [造型1 ▾] 造型"},
+  sound:{name:"音效",color:"#CF63CF",ex:"播放音效 [喵 ▾]"},
+  event:{name:"事件",color:"#FFBF00",ex:"當 ⚑ 被點擊",shape:"hat"},
+  control:{name:"控制",color:"#FFAB19",ex:"重複無限次",shape:"c"},
+  sensing:{name:"偵測",color:"#5CB1D6",ex:"碰到 [滑鼠游標 ▾]？",shape:"boolean"},
+  operators:{name:"運算",color:"#59C059",ex:"在 [1] 到 [10] 間取亂數",shape:"reporter"},
+  data:{name:"變數",color:"#FF8C1A",ex:"將 [分數 ▾] 改變 [1]"},
+  myblocks:{name:"自訂積木",color:"#FF6680",ex:"定義 [從高處往下掉]",shape:"hat"}
+};
+function B(c,t,shape,inner){return{c:c,t:t,shape:shape||"stack",inner:inner||null};}
+function esc(s){return String(s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];});}
+function blockText(t){
+  var h=esc(t);
+  h=h.replace(/⟨([^⟩]+)⟩/g,function(m,inner){
+    var isOp=/[><=]| 和 /.test(inner);
+    var color=isOp?CAT.operators.color:CAT.sensing.color;
+    return '<span class="bool-chip" style="background:'+color+'">'+inner+'</span>';
+  });
+  h=h.replace(/\[([^\]]+)\]/g,'<span class="inp">$1</span>');
+  h=h.replace(/⚑/g,'<span class="flag">⚑</span>');
+  return h;
+}
+function renderBlock(b){
+  var cat=CAT[b.c]||CAT.motion;
+  var dark=(b.c==="event"||b.c==="control")?" dark-text":"";
+  if(b.shape==="c"){
+    var inner=b.inner&&b.inner.length?b.inner.map(renderBlock).join(""):'<span class="note">把要重複做的積木放在裡面</span>';
+    return '<div class="cblk'+dark+'" style="--bc:'+cat.color+'"><div class="chead">'+blockText(b.t)+'</div>'
+      +'<div class="cbody">'+inner+'</div><div class="cfoot"></div></div>';
+  }
+  return '<span class="blk '+b.shape+dark+'" style="--bc:'+cat.color+';display:inline-block;width:max-content;min-width:max-content;white-space:nowrap;flex:none">'+blockText(b.t)+'</span>';
+}
+function renderStack(blocks){return '<div class="workspace"><div class="stack">'+blocks.map(renderBlock).join("")+'</div></div>';}
+function findList(blocks){
+  return '<div class="find-list">'+blocks.map(function(b){
+    var cat=CAT[b.c];
+    return '<div class="find-item">'+renderBlock(b)
+      +'<span class="where"><span class="cat-dot" style="background:'+cat.color+'"></span>在左邊「'+cat.name+'」分類裡找</span></div>';
+  }).join("")+'</div>';
+}
+</script>
+<script>
+"use strict";
+/* ================= sb3 feature extraction ================= */
+function makeFeatures(project,filename){
+  var targets=project.targets||[];
+  var stage=null,sprites=[];
+  targets.forEach(function(t){if(t.isStage)stage=t;else sprites.push(t);});
+  function blocksOf(t){return t.blocks||{};}
+  function collect(t,id,set){
+    var bs=blocksOf(t),b=bs[id];
+    if(!b||set[id])return set;
+    set[id]=b;
+    if(b.next)collect(t,b.next,set);
+    var inp=b.inputs||{};
+    Object.keys(inp).forEach(function(k){
+      var v=inp[k];
+      if(Array.isArray(v)){
+        if(typeof v[1]==="string"&&bs[v[1]])collect(t,v[1],set);
+        if(typeof v[2]==="string"&&bs[v[2]])collect(t,v[2],set);
+      }
+    });
+    return set;
+  }
+  function scripts(t){
+    var bs=blocksOf(t),out=[];
+    Object.keys(bs).forEach(function(id){
+      var b=bs[id];
+      if(b&&b.topLevel){
+        var set=collect(t,id,{});
+        out.push({target:t,head:b,blocks:Object.keys(set).map(function(k){return set[k];})});
+      }
+    });
+    return out;
+  }
+  var allScripts=[];
+  targets.forEach(function(t){allScripts=allScripts.concat(scripts(t));});
+  function nameHit(t,kws){return kws.some(function(k){return (t.name||"").indexOf(k)>=0;});}
+  function lit(b,input){
+    var v=(b.inputs||{})[input];
+    if(!Array.isArray(v))return null;
+    if(Array.isArray(v[1]))return v[1][1];
+    if(Array.isArray(v[2]))return v[2][1];
+    return null;
+  }
+  function inputBlock(t,b,input){
+    var v=(b.inputs||{})[input];
+    if(Array.isArray(v)&&typeof v[1]==="string")return blocksOf(t)[v[1]]||null;
+    return null;
+  }
+  function fieldVal(b,f){
+    var v=(b.fields||{})[f];
+    return Array.isArray(v)?v[0]:null;
+  }
+  var F={project:project,filename:filename||"",stage:stage,sprites:sprites,targets:targets,
+    lit:lit,inputBlock:inputBlock,fieldVal:fieldVal};
+  F.spriteNames=sprites.map(function(s){return s.name||"";});
+  F.hasSprite=function(kws){return sprites.some(function(s){return nameHit(s,kws);});};
+  F.matchCount=function(groups){return groups.filter(function(g){return F.hasSprite(g);}).length;};
+  F.costumesOf=function(kws){
+    var m=0;sprites.forEach(function(s){if(nameHit(s,kws))m=Math.max(m,(s.costumes||[]).length);});return m;};
+  F.anyCostumes=function(n){return sprites.filter(function(s){return (s.costumes||[]).length>=n;}).length;};
+  F.backdrops=stage?(stage.costumes||[]).length:0;
+  var soundNames={};
+  targets.forEach(function(t){(t.sounds||[]).forEach(function(s){soundNames[s.name]=1;});});
+  F.soundKinds=Object.keys(soundNames).length;
+  F.allBlocks=[];
+  targets.forEach(function(t){var bs=blocksOf(t);Object.keys(bs).forEach(function(id){
+    if(bs[id]&&bs[id].opcode)F.allBlocks.push({t:t,b:bs[id]});});});
+  F.countOp=function(op){return F.allBlocks.filter(function(x){return x.b.opcode===op;}).length;};
+  F.hasOp=function(op){return F.countOp(op)>0;};
+  F.hasAnyOp=function(ops){return ops.some(function(o){return F.hasOp(o);});};
+  F.opIn=function(kws,op){
+    return sprites.some(function(s){return nameHit(s,kws)&&Object.keys(blocksOf(s)).some(function(id){
+      return blocksOf(s)[id]&&blocksOf(s)[id].opcode===op;});});};
+  F.scriptHas=function(ops,headOp){
+    return allScripts.some(function(sc){
+      if(headOp&&sc.head.opcode!==headOp)return false;
+      var have={};sc.blocks.forEach(function(b){have[b.opcode]=1;});
+      return ops.every(function(o){return have[o];});});};
+  F.scriptIn=function(kws,ops,headOp){
+    return allScripts.some(function(sc){
+      if(!nameHit(sc.target,kws))return false;
+      if(headOp&&sc.head.opcode!==headOp)return false;
+      var have={};sc.blocks.forEach(function(b){have[b.opcode]=1;});
+      return ops.every(function(o){return have[o];});});};
+  F.targetHasAll=function(kws,ops){
+    return sprites.some(function(s){
+      if(kws&&!nameHit(s,kws))return false;
+      var have={};Object.keys(blocksOf(s)).forEach(function(id){
+        var b=blocksOf(s)[id];if(b)have[b.opcode]=1;});
+      return ops.every(function(o){return have[o];});});};
+  F.stageVar=function(kws){
+    if(!stage)return false;var vs=stage.variables||{};
+    return Object.keys(vs).some(function(id){return kws.some(function(k){return String(vs[id][0]).indexOf(k)>=0;});});};
+  F.anyVar=function(kws){
+    return targets.some(function(t){var vs=t.variables||{};
+      return Object.keys(vs).some(function(id){return kws.some(function(k){return String(vs[id][0]).indexOf(k)>=0;});});});};
+  F.varVisible=function(kws){
+    return (project.monitors||[]).some(function(m){
+      return m.opcode==="data_variable"&&m.visible&&kws.some(function(k){
+        return String((m.params||{}).VARIABLE||"").indexOf(k)>=0;});});};
+  F.changeVar=function(kws,delta){
+    return F.allBlocks.some(function(x){
+      if(x.b.opcode!=="data_changevariableby")return false;
+      var name=String(fieldVal(x.b,"VARIABLE")||"");
+      if(kws&&!kws.some(function(k){return name.indexOf(k)>=0;}))return false;
+      return String(lit(x.b,"VALUE"))===String(delta);});};
+  F.setVar=function(kws,val){
+    return F.allBlocks.some(function(x){
+      if(x.b.opcode!=="data_setvariableto")return false;
+      var name=String(fieldVal(x.b,"VARIABLE")||"");
+      if(kws&&!kws.some(function(k){return name.indexOf(k)>=0;}))return false;
+      return val===null||String(lit(x.b,"VALUE"))===String(val);});};
+  F.touching=function(kws){
+    return F.allBlocks.some(function(x){
+      if(x.b.opcode!=="sensing_touchingobject")return false;
+      var menu=inputBlock(x.t,x.b,"TOUCHINGOBJECTMENU");
+      var v=menu?String(fieldVal(menu,"TOUCHINGOBJECTMENU")||""):"";
+      return kws.some(function(k){return v.indexOf(k)>=0;});});};
+  F.gotoMouse=function(){
+    return F.allBlocks.some(function(x){
+      if(x.b.opcode!=="motion_goto")return false;
+      var menu=inputBlock(x.t,x.b,"TO");
+      return menu&&String(fieldVal(menu,"TO"))==="_mouse_";});};
+  F.setXMouse=function(){
+    return F.allBlocks.some(function(x){
+      if(x.b.opcode!=="motion_setx")return false;
+      var ib=inputBlock(x.t,x.b,"X");
+      return ib&&ib.opcode==="sensing_mousex";});};
+  F.callCounts=function(){
+    var counts={};
+    F.allBlocks.forEach(function(x){
+      if(x.b.opcode==="procedures_call"){
+        var code=(x.b.mutation||{}).proccode||"?";counts[code]=(counts[code]||0)+1;}});
+    return counts;};
+  F.maxSameCall=function(){
+    var c=F.callCounts(),m=0;Object.keys(c).forEach(function(k){m=Math.max(m,c[k]);});return m;};
+  F.customScriptHas=function(ops){
+    return allScripts.some(function(sc){
+      if(sc.head.opcode!=="procedures_definition")return false;
+      var have={};sc.blocks.forEach(function(b){have[b.opcode]=1;});
+      return ops.every(function(o){return have[o];});});};
+  F.nestedRepeat=function(){
+    return F.allBlocks.some(function(x){
+      if(x.b.opcode!=="control_repeat"&&x.b.opcode!=="control_forever")return false;
+      var inner=inputBlock(x.t,x.b,"SUBSTACK");
+      if(!inner)return false;
+      var set=collect(x.t,inner.id||Object.keys(blocksOf(x.t)).filter(function(id){return blocksOf(x.t)[id]===inner;})[0],{});
+      return Object.keys(set).some(function(id){
+        var o=set[id].opcode;return o==="control_repeat"||o==="control_forever";});});};
+  F.compareVar=function(kws,ops){
+    return F.allBlocks.some(function(x){
+      if(ops.indexOf(x.b.opcode)<0)return false;
+      var a=inputBlock(x.t,x.b,"OPERAND1"),b2=inputBlock(x.t,x.b,"OPERAND2");
+      function isVar(blk){return blk&&blk.opcode==="data_variable"&&
+        kws.some(function(k){return String(fieldVal(blk,"VARIABLE")||"").indexOf(k)>=0;});}
+      return isVar(a)||isVar(b2);});};
+  F.broadcastSend=function(){return F.hasOp("event_broadcast")||F.hasOp("event_broadcastandwait");};
+  F.textBlob=(F.spriteNames.join(" ")+" "+F.filename+" "+
+    targets.map(function(t){return Object.keys(t.variables||{}).map(function(id){return t.variables[id][0];}).join(" ");}).join(" ")).toLowerCase();
+  return F;
+}
+function detectAssignment(F){
+  var scores={"02":0,"03":0,"04":0,"06":0};
+  function hit(code,words,w){words.forEach(function(word){
+    if(F.textBlob.indexOf(word)>=0)scores[code]+=w;});}
+  hit("02",["地鼠","槌","錘","hammer","mole","打地鼠"],3);
+  hit("03",["香蕉","猴","吃到","banana","monkey"],3);
+  hit("04",["準心","射擊","蝴蝶","噴火龍","crosshair"],3);
+  hit("06",["磚塊","板子","紅球","拾位","十位","個位","停止線","brick"],3);
+  if(F.hasSprite(["龍"])&&F.hasSprite(["鳥"]))scores["04"]+=3;
+  if(F.hasOp("control_create_clone_of"))scores["06"]+=2;
+  if(F.hasOp("procedures_definition")&&F.stageVar(["吃到"]))scores["03"]+=3;
+  var best="free",bestScore=2;
+  Object.keys(scores).forEach(function(k){if(scores[k]>bestScore){bestScore=scores[k];best=k;}});
+  return best;
+}
+</script>
+<script>
+"use strict";
+/* ================= assignment checks (02, 03) ================= */
+var ASSIGNMENTS={};
+ASSIGNMENTS["02"]={
+  code:"02",name:"打地鼠",
+  goal:"用「如果…那麼…否則」讓槌子跟著滑鼠、地鼠隨機冒出來，打中要有反應和音效。",
+  url:"https://com.psees.tyc.edu.tw/doku.php?id=%E8%AA%B2%E7%A8%8B:%E5%85%AD%E4%B8%8A%E7%A8%8B%E5%BC%8F%E8%AA%9E%E8%A8%80%E6%95%99%E5%AD%B8:02%E6%89%93%E5%9C%B0%E9%BC%A0",
+  overview:["自己畫有 5 個洞口的背景","槌子跟著滑鼠，按下換打下造型","5 隻地鼠隨機冒出又躲回去","打中地鼠換造型＋音效，還要有背景音效"],
+  bonus:["把地鼠換成你喜歡的動物、槌子換成別的工具，玩法不變就好","讓地鼠冒出來的時間更難猜，例如等待的亂數範圍改小","加一隻「不能打」的角色，打到就播放不一樣的音效"],
+  checks:[
+   {id:"bg",t:"自己畫的背景，上面有 5 個洞口",
+    think:"地鼠要從哪裡冒出來？先看看你的舞台背景，數一數有沒有 5 個洞口，地鼠站的位置有沒有對準洞口。",
+    blocks:[B("looks","換成 [背景1 ▾] 背景")],
+    steps:["點右下角的「舞台」，再點上方的「背景」分頁。","用畫筆工具畫出地面和 5 個洞口（橢圓形就可以）。","回到程式區，把 5 隻地鼠拖到每個洞口的上方對齊。"],
+    note:"洞口畫得對不對程式看不出來，請自己看畫面確認。",
+    test:function(F){return F.backdrops>=1&&F.sprites.length>=2;}},
+   {id:"roles",t:"有槌子和地鼠兩個角色",
+    think:"這個遊戲需要哪兩個主角？一個是玩家拿的工具，一個是躲來躲去的動物。看看你的角色區裡有沒有它們。",
+    blocks:[B("looks","顯示"),B("looks","隱藏")],
+    steps:["在右下角角色區按「選擇一個角色」，加入槌子和地鼠（找不到一樣的，畫一個或用其他動物代替也可以）。","幫角色改名字：一個叫「槌子」，一個叫「地鼠」，之後找程式比較方便。"],
+    test:function(F){return (F.hasSprite(["槌","錘","hammer"])&&F.hasSprite(["地鼠","鼠","mole"]))||F.sprites.length>=6;}},
+   {id:"costumes",t:"槌子和地鼠各有 2 個造型",
+    think:"槌子打下去的時候、 地鼠被打到的時候，樣子要不要變？想想看每個角色需要「平常」和「打下／被打」兩種樣子。",
+    blocks:[B("looks","換成 [造型2 ▾] 造型")],
+    steps:["點槌子角色，點上方「造型」分頁，複製一個造型，把複製的那個轉一個角度，當作打下去的樣子。","地鼠也複製一個造型，畫上暈頭轉向的表情（例如眼睛變成 ×）。"],
+    test:function(F){return F.anyCostumes(2)>=2;}},
+   {id:"five",t:"共有 5 隻地鼠對準 5 個洞口",
+    think:"洞口有 5 個，地鼠是不是也要 5 隻，每隻負責一個洞？數數看你的角色區。",
+    blocks:[B("control","建立 [自己的 ▾] 分身")],
+    steps:["在地鼠角色上按右鍵選「複製」，複製到共有 5 隻。","把每隻地鼠拖到一個洞口上方，記得每隻的程式都要在（複製時會一起複製）。"],
+    test:function(F){
+      var moles=F.sprites.filter(function(s){return /地鼠|鼠|mole/i.test(s.name||"");}).length;
+      return moles>=5||F.sprites.length>=6||F.hasOp("control_create_clone_of");}},
+   {id:"follow",t:"槌子一直跟著滑鼠跑",
+    think:"滑鼠移到哪，槌子就要跟到哪，這件事要「一直重複」做，還是做一次就好？",
+    blocks:[B("event","當 ⚑ 被點擊","hat"),B("control","重複無限次","c",[B("motion","定位到 [滑鼠游標 ▾]")]),B("motion","定位到 [滑鼠游標 ▾]")],
+    steps:["點槌子角色，從黃色「事件」分類拖出綠旗積木。","接上橘色「控制」的「重複無限次」。","在裡面放藍色「動作」的「定位到」，下拉選單選「滑鼠游標」。"],
+    stack:[B("event","當 ⚑ 被點擊","hat"),B("control","重複無限次","c",[B("motion","定位到 [滑鼠游標 ▾]")])],
+    test:function(F){return F.gotoMouse()&&F.scriptHas(["control_forever","motion_goto"],"event_whenflagclicked");}},
+   {id:"hammerIf",t:"按下滑鼠槌子打下，放開恢復原樣",
+    think:"「按下去」和「放開」是兩種不同的情況，程式要怎麼分開處理？想想看哪個積木有「如果」也有「否則」。",
+    blocks:[B("control","如果 ⟨條件⟩ 那麼 … 否則","c"),B("sensing","滑鼠被按下？","boolean"),B("looks","換成 [打下 ▾] 造型")],
+    steps:["在槌子的「重複無限次」裡面，再放一個橘色「如果…那麼…否則」。","把淺藍色「偵測」的「滑鼠被按下？」放進「如果」後面的尖角空格。","「那麼」裡面放「換成打下造型」，「否則」裡面放「換成平常造型」。"],
+    stack:[B("control","重複無限次","c",[
+      B("motion","定位到 [滑鼠游標 ▾]"),
+      B("control","如果 ⟨滑鼠被按下？⟩ 那麼","c",[B("looks","換成 [打下 ▾] 造型")])])],
+    test:function(F){return F.scriptHas(["control_if_else","sensing_mousedown","looks_switchcostumeto"]);}},
+   {id:"molePop",t:"地鼠隨機冒出來，停一下又躲回去",
+    think:"如果地鼠每次都同一個時間冒出來，玩家就猜得到了。要怎麼讓等待的時間每次都不一樣？",
+    blocks:[B("control","重複無限次","c"),B("control","等待 [1] 秒"),B("operators","在 [1] 到 [5] 間取亂數","reporter"),B("looks","顯示"),B("looks","隱藏")],
+    steps:["點地鼠角色，綠旗下面接「重複無限次」。","裡面先放「等待」，把綠色「運算」的亂數積木塞進等待的秒數空格，範圍 1 到 5。","接著「顯示」、等待約 1 秒、再「隱藏」，這樣就會一直隨機冒出來。"],
+    stack:[B("event","當 ⚑ 被點擊","hat"),B("control","重複無限次","c",[
+      B("control","等待 [在 1 到 5 間取亂數] 秒"),B("looks","顯示"),
+      B("control","等待 [1] 秒"),B("looks","隱藏")])],
+    test:function(F){return F.targetHasAll(null,["control_forever","operator_random","looks_show","looks_hide","control_wait"]);}},
+   {id:"hit",t:"打中地鼠：碰到槌子而且按下才算",
+    think:"只有碰到槌子還不算打中，還要真的「打下去」。兩個條件都要成立，要用哪個積木把它們連起來？",
+    blocks:[B("control","如果 ⟨條件⟩ 那麼","c"),B("operators","⟨條件⟩ 和 ⟨條件⟩","boolean"),B("sensing","碰到 [槌子 ▾]？","boolean"),B("sensing","滑鼠被按下？","boolean"),B("looks","換成 [被打 ▾] 造型")],
+    steps:["在地鼠「顯示」之後，放橘色「如果…那麼」。","條件用綠色「和」積木連接兩個淺藍色偵測：「碰到槌子？」和「滑鼠被按下？」。","「那麼」裡面放「換成被打造型」，再播放打到的音效。"],
+    stack:[B("control","如果 ⟨碰到槌子？ 和 滑鼠被按下？⟩ 那麼","c",[
+      B("looks","換成 [被打 ▾] 造型"),B("sound","播放音效 [打到 ▾]")])],
+    test:function(F){return F.scriptHas(["sensing_touchingobject","sensing_mousedown","looks_switchcostumeto"])&&
+      (F.hasOp("operator_and")||F.scriptHas(["control_if","control_if"]));}},
+   {id:"hitSound",t:"打到地鼠有音效",
+    think:"打中的時候如果只有畫面變、沒有聲音，玩家會不會覺得少了什麼？",
+    blocks:[B("sound","播放音效 [打到 ▾]"),B("sound","播放音效 [打到 ▾] 直到結束")],
+    steps:["點地鼠，點上方「音效」分頁，選一個短短的打擊聲。","回到程式區，在「打中」的如果裡面放粉紅色「播放音效」。"],
+    test:function(F){return F.hasAnyOp(["sound_play","sound_playuntildone"]);}},
+   {id:"bgSound",t:"有獨立的背景音效",
+    think:"背景音樂要一直播，打到地鼠的音效是偶爾才播，它們應該放在同一串程式，還是分開兩串？",
+    blocks:[B("event","當 ⚑ 被點擊","hat"),B("control","重複無限次","c",[B("sound","播放音效 [背景音樂 ▾] 直到結束")])],
+    steps:["另外開一串程式：綠旗 →「重複無限次」→ 裡面放「播放音效…直到結束」。","這串可以放在舞台或任何一個角色身上，跟打擊音效分開。"],
+    stack:[B("event","當 ⚑ 被點擊","hat"),B("control","重複無限次","c",[B("sound","播放音效 [背景音樂 ▾] 直到結束")])],
+    test:function(F){return F.countOp("sound_play")+F.countOp("sound_playuntildone")>=2||F.soundKinds>=2;}}
+  ]
+};
+ASSIGNMENTS["03"]={
+  code:"03",name:"小猴子吃香蕉",
+  goal:"學會全域變數計分，和用自訂積木把重複的流程包起來。",
+  url:"https://com.psees.tyc.edu.tw/doku.php?id=%E8%AA%B2%E7%A8%8B:%E5%85%AD%E4%B8%8A%E7%A8%8B%E5%BC%8F%E8%AA%9E%E8%A8%80%E6%95%99%E5%AD%B8:03%E5%B0%8F%E7%8C%B4%E5%AD%90%E5%90%83%E9%A6%99%E8%95%89",
+  overview:["全域變數「吃到香蕉」，開始先歸零","猴子跟著滑鼠左右移動接香蕉","香蕉從上面隨機位置掉下來","吃到和掉落都呼叫同一個自訂積木重置","吃滿 5 串說吃飽了、換過關背景"],
+  bonus:["多根香蕉一起掉，過關分數提高到 30","加一種不能吃的水果，吃到扣分","猴子移動時換造型，看起來像在跑","吃到或過關時猴子換一個開心的造型"],
+  checks:[
+   {id:"backdrops",t:"有兩個背景：平常背景和過關背景",
+    think:"遊戲進行中和過關之後，畫面應該不一樣。過關的背景上可以寫什麼字讓玩家知道成功了？",
+    blocks:[B("looks","換成 [過關背景 ▾] 背景")],
+    steps:["點右下角「舞台」，點「背景」分頁，畫一張平常的背景。","再新增一張背景，寫上 PASS 或「過關」的大字。"],
+    test:function(F){return F.backdrops>=2;}},
+   {id:"resetBg",t:"按綠旗時背景先換回平常背景",
+    think:"玩第二次的時候，背景還停在過關畫面怎麼辦？遊戲一開始要先把畫面變回什麼樣子？",
+    blocks:[B("event","當 ⚑ 被點擊","hat"),B("looks","換成 [平常背景 ▾] 背景")],
+    steps:["在舞台（或猴子）的程式裡，綠旗下面第一塊放紫色「換成背景」，選平常背景。"],
+    stack:[B("event","當 ⚑ 被點擊","hat"),B("looks","換成 [平常背景 ▾] 背景")],
+    test:function(F){return F.scriptHas(["looks_switchbackdropto"],"event_whenflagclicked");}},
+   {id:"roles",t:"有猴子和香蕉，大小調好了",
+    think:"主角是誰、要接的東西是什麼？它們的大小在畫面上看起來剛好嗎？",
+    blocks:[B("looks","將尺寸設為 [80] %")],
+    steps:["加入猴子和香蕉角色（或自己畫）。","用紫色「將尺寸設為」或拖曳，把大小調到看得清楚又不會太大。"],
+    test:function(F){return F.hasSprite(["猴","monkey"])&&F.hasSprite(["香蕉","banana"]);}},
+   {id:"globalVar",t:"全域變數「吃到香蕉」顯示在舞台上",
+    think:"分數要給所有角色一起用（香蕉加分、猴子判斷過關），建立變數時要選「適用於所有角色」還是「僅適用於這個角色」？",
+    blocks:[B("data","將 [吃到香蕉 ▾] 設為 [0]")],
+    steps:["點深橘色「變數」分類，按「建立一個變數」。","名稱打「吃到香蕉」，選「適用於所有角色」，按確定。","勾選變數前面的方框，讓分數顯示在舞台上。"],
+    test:function(F){return F.stageVar(["吃到","香蕉","分數","得分"]);}},
+   {id:"varZero",t:"按綠旗時「吃到香蕉」設為 0",
+    think:"新的一局開始，分數要從多少開始算？如果沒有歸零，上一局的分數會留下來喔。",
+    blocks:[B("event","當 ⚑ 被點擊","hat"),B("data","將 [吃到香蕉 ▾] 設為 [0]")],
+    steps:["在綠旗下面放深橘色「變數設為」，下拉選「吃到香蕉」，數字填 0。"],
+    stack:[B("event","當 ⚑ 被點擊","hat"),B("data","將 [吃到香蕉 ▾] 設為 [0]")],
+    test:function(F){return F.setVar(["吃到","香蕉","分數","得分"],"0");}},
+   {id:"monkeyMove",t:"猴子跟著滑鼠左右移動，高度固定",
+    think:"猴子只要左右跑、不要飛上飛下。所以 x 要跟著滑鼠，y 要固定在同一個高度（大約 -85）。",
+    blocks:[B("control","重複無限次","c"),B("motion","將 x 座標設為 [滑鼠的 x 座標]"),B("sensing","滑鼠的 x 座標","reporter"),B("motion","將 y 座標設為 [-85]")],
+    steps:["點猴子，綠旗 →「重複無限次」。","裡面放藍色「將 x 座標設為」，把淺藍色「滑鼠的 x 座標」塞進空格。","再放「將 y 座標設為 -85」，猴子就會固定在下方左右跑。"],
+    stack:[B("event","當 ⚑ 被點擊","hat"),B("control","重複無限次","c",[
+      B("motion","將 x 座標設為 [滑鼠的 x 座標]"),B("motion","將 y 座標設為 [-85]")])],
+    test:function(F){return F.setXMouse()&&F.hasOp("control_forever");}},
+   {id:"bananaStart",t:"香蕉從上面隨機位置開始，面朝下",
+    think:"香蕉每次出現的左右位置都不一樣，x 要用亂數；它要往下掉，方向要朝哪邊？（往下是 180 度）",
+    blocks:[B("motion","定位到 x: [亂數] y: [151]"),B("operators","在 [-200] 到 [200] 間取亂數","reporter"),B("motion","面朝 [180] 度")],
+    steps:["點香蕉，綠旗下面放藍色「定位到 x: y:」。","x 的空格塞綠色亂數積木，範圍 -200 到 200；y 填 151（畫面上方）。","再放「面朝 180 度」，香蕉就會朝下。"],
+    stack:[B("event","當 ⚑ 被點擊","hat"),
+      B("motion","定位到 x: [在 -200 到 200 間取亂數] y: [151]"),
+      B("motion","面朝 [180] 度")],
+    test:function(F){return F.hasOp("operator_random")&&F.hasOp("motion_gotoxy");}},
+   {id:"bananaFall",t:"香蕉一直往下掉",
+    think:"掉落是「一直往前移動一小步」重複很多次。面朝下之後，哪個積木可以讓它往前走？",
+    blocks:[B("control","重複無限次","c",[B("motion","移動 [10] 點")])],
+    steps:["香蕉的程式裡接「重複無限次」，裡面放藍色「移動 10 點」。","覺得太快或太慢，可以改移動的點數。"],
+    stack:[B("control","重複無限次","c",[B("motion","移動 [10] 點")])],
+    test:function(F){return F.scriptHas(["control_forever","motion_movesteps"]);}},
+   {id:"catch",t:"吃到香蕉：加 1 分、播音效、呼叫自訂積木",
+    think:"香蕉碰到猴子就是吃到了。這時候要發生三件事：分數、聲音、還有讓香蕉回到上面重新掉。",
+    blocks:[B("control","如果 ⟨碰到 [猴子 ▾]？⟩ 那麼","c"),B("data","將 [吃到香蕉 ▾] 改變 [1]"),B("sound","播放音效 [吃到 ▾]"),B("myblocks","從高處往下掉")],
+    steps:["在香蕉的「重複無限次」裡放「如果…那麼」，條件是淺藍色「碰到猴子？」。","裡面依序放：深橘色「變數改變 1」、粉紅色「播放音效」、桃紅色自訂積木「從高處往下掉」。"],
+    stack:[B("control","如果 ⟨碰到猴子？⟩ 那麼","c",[
+      B("data","將 [吃到香蕉 ▾] 改變 [1]"),B("sound","播放音效 [吃到 ▾]"),B("myblocks","從高處往下掉")])],
+    test:function(F){return F.touching(["猴","monkey"])&&F.changeVar(null,"1")&&F.hasOp("procedures_call");}},
+   {id:"edge",t:"香蕉掉到邊緣：播掉落音效、呼叫同一個自訂積木",
+    think:"沒接到的香蕉掉到地上，也要回到上面重新掉，但不能加分。回到上面的動作和吃到時一不一樣？",
+    blocks:[B("control","如果 ⟨碰到 [邊緣 ▾]？⟩ 那麼","c"),B("sound","播放音效 [掉落 ▾]"),B("myblocks","從高處往下掉")],
+    steps:["再放一個「如果…那麼」，條件選「碰到邊緣？」。","裡面放掉落音效和同一個自訂積木「從高處往下掉」，不要放加分。"],
+    stack:[B("control","如果 ⟨碰到邊緣？⟩ 那麼","c",[
+      B("sound","播放音效 [掉落 ▾]"),B("myblocks","從高處往下掉")])],
+    test:function(F){return F.touching(["_edge_","邊緣"])&&F.maxSameCall()>=2;}},
+   {id:"custom",t:"自訂積木「從高處往下掉」：隱藏、等待、回上方、顯示",
+    think:"「回到上面重新掉」這組動作要用兩次。與其複製兩份，不如做成一塊自己的積木，要用時呼叫它就好。",
+    blocks:[B("myblocks","定義 [從高處往下掉]","hat"),B("looks","隱藏"),B("control","等待 [1] 秒"),B("motion","定位到 x: [亂數] y: [151]"),B("looks","顯示")],
+    steps:["點桃紅色「自訂積木」分類，按「建立一個積木」，名稱打「從高處往下掉」。","在定義積木下面依序接：隱藏 → 等待 1 秒 → 定位到隨機 x、上方 y → 顯示。","吃到和掉落兩個地方都呼叫這一塊，不要複製兩份一樣的程式。"],
+    stack:[B("myblocks","定義 [從高處往下掉]","hat"),B("looks","隱藏"),B("control","等待 [1] 秒"),
+      B("motion","定位到 x: [在 -200 到 200 間取亂數] y: [151]"),B("looks","顯示")],
+    test:function(F){return F.customScriptHas(["looks_hide","control_wait","looks_show"])&&
+      (F.customScriptHas(["motion_gotoxy"])||F.customScriptHas(["motion_setx"]));}},
+   {id:"win",t:"吃滿 5 串過關：說吃飽了、換過關背景、停止全部",
+    think:"要一直檢查分數有沒有超過 4（也就是吃到第 5 串）。哪個積木可以「等待直到」條件成立？",
+    blocks:[B("control","等待直到 ⟨吃到香蕉 > 4⟩"),B("operators","[吃到香蕉] > [4]","boolean"),B("looks","說出 [吃飽了！] [2] 秒"),B("looks","換成 [過關背景 ▾] 背景"),B("control","停止 [全部 ▾]","cap")],
+    steps:["開一串新程式：綠旗 → 橘色「等待直到」，條件放綠色「>」積木，左邊放「吃到香蕉」變數、右邊填 4。","後面接：播放完成音效、猴子「說出吃飽了」、換成過關背景、最後「停止全部」。"],
+    stack:[B("event","當 ⚑ 被點擊","hat"),B("control","等待直到 ⟨吃到香蕉 > 4⟩"),
+      B("looks","說出 [吃飽了！] [2] 秒"),B("looks","換成 [過關背景 ▾] 背景"),B("control","停止 [全部 ▾]","cap")],
+    test:function(F){return F.compareVar(["吃到","香蕉","分數","得分"],["operator_gt","operator_equals"])&&
+      F.hasOp("control_stop")&&F.hasAnyOp(["looks_sayforsecs","looks_say"]);}},
+   {id:"sounds",t:"三種聲音：背景音樂、吃到音效、掉落音效",
+    think:"數數看你的作品裡有幾種不同的聲音：一直播的、吃到時播的、掉下去時播的，應該有三種。",
+    blocks:[B("control","重複無限次","c",[B("sound","播放音效 [背景音樂 ▾] 直到結束")]),B("sound","播放音效 [吃到 ▾]"),B("sound","播放音效 [掉落 ▾]")],
+    steps:["背景音樂另外開一串：綠旗 → 重複無限次 → 播放音效直到結束。","吃到和掉落的音效分別放在兩個「如果」裡面。"],
+    test:function(F){return F.soundKinds>=3||(F.countOp("sound_play")+F.countOp("sound_playuntildone")>=3);}}
+  ]
+};
+</script>
+<script>
+"use strict";
+/* ================= assignment checks (04, 06, free) ================= */
+ASSIGNMENTS["04"]={
+  code:"04",name:"射擊比賽",
+  goal:"限時射擊：射中噴火龍加 5 分，射中蝴蝶或鳥扣 2 分，達標過關、時間到結束。",
+  url:"https://com.psees.tyc.edu.tw/doku.php?id=%E8%AA%B2%E7%A8%8B:%E5%85%AD%E4%B8%8A%E7%A8%8B%E5%BC%8F%E8%AA%9E%E8%A8%80%E6%95%99%E5%AD%B8:04%E5%B0%84%E6%93%8A%E6%AF%94%E8%B3%BD",
+  overview:["五個背景：開始、規則、遊戲、過關、時間到","六個主角：說明鈕、開始鈕、準心、龍、蝴蝶、鳥","準心跟滑鼠，按下換射擊造型","點龍 +5 分，點蝴蝶和鳥 −2 分","倒數計時，達標過關、歸零時間到"],
+  bonus:["在開始頁或說明頁寫上遊戲故事和規則，不要空白","把程式整理乾淨，刪掉沒用到的積木","幫龍、蝴蝶、鳥換上自己畫的造型"],
+  checks:[
+   {id:"bgs",t:"五個背景狀態：開始、規則、遊戲、過關、時間到",
+    think:"這個遊戲有好幾個畫面：還沒開始、看規則、正在玩、過關、時間到。數數看你的舞台背景有幾張。",
+    blocks:[B("looks","換成 [遊戲 ▾] 背景")],
+    steps:["點舞台的「背景」分頁，做出五張背景。","過關那張寫 PASS，時間到那張寫 TIME OUT，讓玩家一眼看懂。"],
+    test:function(F){return F.backdrops>=5;}},
+   {id:"roles",t:"六個主角：說明鈕、開始鈕、準心、龍、蝴蝶、鳥",
+    think:"畫面上要出現的角色有六個：兩個按鈕、一個準心、還有三種會飛的目標。看看角色區齊不齊。",
+    blocks:[B("looks","顯示"),B("looks","隱藏")],
+    steps:["依序加入：說明按鈕、開始按鈕、準心、龍、蝴蝶、鳥。","幫每個角色取好名字，之後寫程式才不會搞混。"],
+    test:function(F){return F.matchCount([["說明"],["開始"],["準心"],["龍"],["蝴蝶"],["鳥"]])>=5||F.sprites.length>=6;}},
+   {id:"buttons",t:"說明／開始按鈕被點擊時切換背景",
+    think:"玩家點「開始」要進到遊戲畫面，點「說明」要看到規則。哪個事件積木是「當角色被點擊」？",
+    blocks:[B("event","當角色被點擊","hat"),B("looks","換成 [遊戲 ▾] 背景"),B("looks","隱藏")],
+    steps:["點開始按鈕，拖出黃色「當角色被點擊」。","下面接「換成遊戲背景」，再把按鈕自己「隱藏」起來。","說明按鈕同樣做法，換成規則背景。"],
+    stack:[B("event","當角色被點擊","hat"),B("looks","換成 [遊戲 ▾] 背景"),B("looks","隱藏")],
+    test:function(F){return F.scriptHas(["looks_switchbackdropto"],"event_whenthisspriteclicked");}},
+   {id:"crosshair",t:"準心跟著滑鼠，按下換射擊造型，移到最上層",
+    think:"準心要一直跟著滑鼠、還要蓋在所有角色上面。按下去射擊的瞬間，造型要不要變一下？",
+    blocks:[B("control","重複無限次","c"),B("motion","定位到 [滑鼠游標 ▾]"),B("control","如果 ⟨滑鼠被按下？⟩ 那麼 … 否則","c"),B("looks","換成 [射擊 ▾] 造型"),B("looks","移到最 [上層 ▾]")],
+    steps:["準心先做兩個造型：瞄準和射擊。","綠旗 → 重複無限次 → 定位到滑鼠游標。","裡面再放「如果滑鼠被按下，換射擊造型，否則換瞄準造型」。","最後加紫色「移到最上層」，準心才不會被龍擋住。"],
+    stack:[B("event","當 ⚑ 被點擊","hat"),B("looks","移到最 [上層 ▾]"),
+      B("control","重複無限次","c",[B("motion","定位到 [滑鼠游標 ▾]"),
+      B("control","如果 ⟨滑鼠被按下？⟩ 那麼","c",[B("looks","換成 [射擊 ▾] 造型")])])],
+    test:function(F){return F.gotoMouse()&&F.scriptHas(["control_if_else","sensing_mousedown","looks_switchcostumeto"])&&
+      F.hasOp("looks_gotofrontback");}},
+   {id:"targets",t:"龍、蝴蝶、鳥隨機位置、隨機方向出現移動",
+    think:"目標如果每次都在同一個地方飛，就太好射了。要怎麼讓它們出現的位置和方向每次都不一樣？",
+    blocks:[B("motion","定位到 x: [亂數] y: [亂數]"),B("operators","在 [-200] 到 [200] 間取亂數","reporter"),B("motion","面朝 [亂數] 度"),B("looks","下一個造型"),B("control","等待 [1] 秒")],
+    steps:["每種目標的程式：顯示 → 定位到隨機 x、y → 面朝隨機方向。","用「重複無限次」讓它移動、換造型、等待一下，再換新位置。"],
+    stack:[B("control","重複無限次","c",[
+      B("motion","定位到 x: [在 -200 到 200 間取亂數] y: [在 -120 到 120 間取亂數]"),
+      B("motion","面朝 [在 -180 到 180 間取亂數] 度"),B("looks","下一個造型"),B("control","等待 [1] 秒")])],
+    test:function(F){return F.countOp("operator_random")>=2&&F.hasAnyOp(["motion_gotoxy","motion_goto"])&&
+      F.hasAnyOp(["looks_nextcostume","looks_switchcostumeto"]);}},
+   {id:"scorePlus",t:"點到龍，得分改變 5",
+    think:"射中噴火龍是好事，分數要增加。點到龍的時候，哪個積木可以讓變數增加？",
+    blocks:[B("event","當角色被點擊","hat"),B("data","將 [得分 ▾] 改變 [5]"),B("sound","播放音效 [打到 ▾]")],
+    steps:["點龍角色，拖出「當角色被點擊」。","下面放深橘色「變數改變」，選「得分」，數字填 5，再加打到的音效。"],
+    stack:[B("event","當角色被點擊","hat"),B("data","將 [得分 ▾] 改變 [5]"),B("sound","播放音效 [打到 ▾]")],
+    test:function(F){return F.changeVar(["得分","分數"],"5");}},
+   {id:"scoreMinus",t:"點到蝴蝶和鳥，得分改變 -2",
+    think:"蝴蝶和鳥不能射，射到要扣分。變數改變填什麼數字，才會變成扣 2 分？",
+    blocks:[B("event","當角色被點擊","hat"),B("data","將 [得分 ▾] 改變 [-2]"),B("sound","播放音效 [射錯 ▾]")],
+    steps:["蝴蝶和鳥各放一串「當角色被點擊」。","下面放「變數改變 -2」，再加射錯的音效，讓玩家知道扣分了。"],
+    stack:[B("event","當角色被點擊","hat"),B("data","將 [得分 ▾] 改變 [-2]"),B("sound","播放音效 [射錯 ▾]")],
+    test:function(F){return F.changeVar(["得分","分數"],"-2");}},
+   {id:"init",t:"得分和時間變數一開始先設好",
+    think:"遊戲開始時，分數要歸零、時間要設成比賽秒數（例如 30 秒或 15 秒都可以）。",
+    blocks:[B("event","當 ⚑ 被點擊","hat"),B("data","將 [得分 ▾] 設為 [0]"),B("data","將 [時間 ▾] 設為 [30]")],
+    steps:["建立「得分」和「時間」兩個全域變數，勾選顯示在舞台上。","綠旗下面把得分設為 0、時間設為比賽秒數。"],
+    stack:[B("event","當 ⚑ 被點擊","hat"),B("data","將 [得分 ▾] 設為 [0]"),B("data","將 [時間 ▾] 設為 [30]")],
+    test:function(F){return F.setVar(["得分","分數"],"0")&&F.setVar(["時間","秒"],null);}},
+   {id:"countdown",t:"時間每秒減少 1，倒數計時",
+    think:"倒數就是每過 1 秒，時間變數少 1。要把「等待 1 秒」和「改變 -1」放在哪個積木裡重複？",
+    blocks:[B("control","重複無限次","c",[B("control","等待 [1] 秒"),B("data","將 [時間 ▾] 改變 [-1]")])],
+    steps:["開一串程式：重複無限次，裡面放「等待 1 秒」和「時間改變 -1」。"],
+    stack:[B("control","重複無限次","c",[B("control","等待 [1] 秒"),B("data","將 [時間 ▾] 改變 [-1]")])],
+    test:function(F){return F.changeVar(["時間","秒"],"-1")&&F.hasOp("control_wait");}},
+   {id:"winLose",t:"達標換過關背景，時間歸零換時間到背景，都停止全部",
+    think:"比賽有兩種結束：分數達標（例如超過 15 分或到 60 分）提早過關，或時間用完。要一直檢查這兩個條件。",
+    blocks:[B("control","如果 ⟨得分 > [15]⟩ 那麼","c"),B("looks","換成 [Pass ▾] 背景"),B("control","停止 [全部 ▾]","cap"),
+      B("control","如果 ⟨時間 = [0]⟩ 那麼","c"),B("looks","換成 [TIME OUT ▾] 背景")],
+    steps:["用「等待直到」或「重複無限次＋如果」一直檢查得分和時間。","得分達標：換 Pass 背景 → 停止全部。","時間變成 0：換 TIME OUT 背景 → 停止全部。"],
+    stack:[B("control","重複無限次","c",[
+      B("control","如果 ⟨得分 > 15⟩ 那麼","c",[B("looks","換成 [Pass ▾] 背景"),B("control","停止 [全部 ▾]","cap")]),
+      B("control","如果 ⟨時間 = 0⟩ 那麼","c",[B("looks","換成 [TIME OUT ▾] 背景"),B("control","停止 [全部 ▾]","cap")])])],
+    test:function(F){return (F.compareVar(["得分","分數"],["operator_gt","operator_equals"])||
+      F.compareVar(["時間","秒"],["operator_equals","operator_lt"]))&&F.hasOp("control_stop");}},
+   {id:"sounds",t:"音效齊全：射擊、打到、射錯、結束、背景音效",
+    think:"想想看每個時刻要不要有聲音：開槍、打中龍、射錯扣分、過關或時間到、還有背景音樂。",
+    blocks:[B("sound","播放音效 [射擊 ▾]"),B("sound","播放音效 [打到 ▾]"),B("sound","播放音效 [射錯 ▾]"),
+      B("control","重複無限次","c",[B("sound","播放音效 [背景音樂 ▾] 直到結束")])],
+    steps:["在準心按下的地方放射擊聲，點到龍放打到聲，點到蝴蝶和鳥放射錯聲。","背景音樂另外開一串重複播放；過關和時間到也可以各放一個音效。"],
+    test:function(F){return F.soundKinds>=3||(F.countOp("sound_play")+F.countOp("sound_playuntildone")>=3);}}
+  ]
+};
+ASSIGNMENTS["06"]={
+  code:"06",name:"打磚塊",
+  goal:"用分身和自訂積木排出一整面磚塊，球反彈打磚、計分、倒數，時間到廣播結束。",
+  url:"https://com.psees.tyc.edu.tw/doku.php?id=%E8%AA%B2%E7%A8%8B:%E5%85%AD%E4%B8%8A%E7%A8%8B%E5%BC%8F%E8%AA%9E%E8%A8%80%E6%95%99%E5%AD%B8:06%E6%89%93%E7%A3%97%E5%A1%8A",
+  overview:["八個功能角色：紅球、板子、停止線、磚塊、提示、失敗、拾位數、個位數","板子跟著滑鼠左右移動","自訂積木＋巢狀迴圈用分身排磚塊","球碰到板子、磚塊反彈，碰到停止線結束","拾位數／個位數用商和餘數顯示分數"],
+  bonus:["讓每列磚塊顏色或排列不一樣","球速慢慢變快，難度越來越高","加過關畫面和一點遊戲故事","把重複的程式都收進自訂積木，程式更精簡"],
+  checks:[
+   {id:"roles",t:"八個功能角色齊全",
+    think:"這個遊戲分工很細：球、板子、停止線、磚塊、得分提示、失敗畫面，還有顯示分數的拾位數和個位數。數數看角色區。",
+    blocks:[B("looks","顯示"),B("looks","隱藏")],
+    steps:["依序建立：紅球、板子、停止線、磚塊、得分／過關提示、失敗、拾位數、個位數。","拾位數和個位數各畫 0 到 9 的數字造型。"],
+    test:function(F){return F.matchCount([["球"],["板"],["線"],["磚"],["提示","得分","過關"],["失敗"],["拾位","十位"],["個位"]])>=6||F.sprites.length>=8;}},
+   {id:"paddle",t:"板子跟著滑鼠左右移動，高度固定",
+    think:"板子只要左右滑、不要上下跑。x 跟著滑鼠，y 固定在畫面下方。",
+    blocks:[B("control","重複無限次","c"),B("motion","將 x 座標設為 [滑鼠的 x 座標]"),B("sensing","滑鼠的 x 座標","reporter"),B("motion","將 y 座標設為 [-150]")],
+    steps:["點板子，綠旗 → 重複無限次。","裡面放「將 x 座標設為」並塞入「滑鼠的 x 座標」，再把 y 固定在下方。"],
+    stack:[B("event","當 ⚑ 被點擊","hat"),B("control","重複無限次","c",[
+      B("motion","將 x 座標設為 [滑鼠的 x 座標]"),B("motion","將 y 座標設為 [-150]")])],
+    test:function(F){return F.setXMouse()&&F.hasOp("control_forever");}},
+   {id:"ballMove",t:"紅球一直移動，碰到邊緣反彈",
+    think:"球要自己一直飛，撞到牆壁要彈回來。哪個藍色積木專門處理碰到邊緣反彈？",
+    blocks:[B("control","重複無限次","c",[B("motion","移動 [10] 點"),B("motion","碰到邊緣就反彈")])],
+    steps:["點紅球，綠旗先設定起始位置和方向。","接「重複無限次」，裡面放「移動 10 點」和「碰到邊緣就反彈」。"],
+    stack:[B("event","當 ⚑ 被點擊","hat"),B("control","重複無限次","c",[
+      B("motion","移動 [10] 點"),B("motion","碰到邊緣就反彈")])],
+    test:function(F){return F.scriptHas(["control_forever","motion_movesteps","motion_ifonedgebounce"]);}},
+   {id:"ballBounce",t:"球碰到板子或磚塊會改變方向反彈",
+    think:"球打到板子要彈回去，打到磚塊也要彈開。碰到的時候，把方向轉個角度就可以。",
+    blocks:[B("control","如果 ⟨碰到 [板子 ▾]？⟩ 那麼","c"),B("motion","面朝 [180 - 方向] 度"),B("sensing","碰到 [磚塊 ▾]？","boolean")],
+    steps:["在球的迴圈裡放「如果碰到板子，那麼改變方向」（例如面朝 180 減目前方向）。","碰到磚塊也做一樣的反彈處理。"],
+    stack:[B("control","如果 ⟨碰到板子？⟩ 那麼","c",[B("motion","面朝 [180 - 方向] 度")])],
+    test:function(F){return (F.touching(["板","磚"]))&&F.hasAnyOp(["motion_pointindirection","motion_turnright","motion_turnleft"]);}},
+   {id:"stopLine",t:"球碰到停止線，廣播「結束」",
+    think:"球掉到板子下面、碰到停止線，遊戲就結束。要怎麼一次通知所有角色「結束了」？用廣播。",
+    blocks:[B("control","如果 ⟨碰到 [停止線 ▾]？⟩ 那麼","c"),B("event","廣播 [結束 ▾]")],
+    steps:["在球的迴圈裡放「如果碰到停止線，那麼廣播結束」。","失敗角色收到廣播後顯示出來（下一個挑戰會用到）。"],
+    stack:[B("control","如果 ⟨碰到停止線？⟩ 那麼","c",[B("event","廣播 [結束 ▾]")])],
+    test:function(F){return F.broadcastSend()&&(F.touching(["線"])||F.hasSprite(["停止線","線"]));}},
+   {id:"makeBricks",t:"自訂積木「產生磚塊」：巢狀迴圈建立分身排磚",
+    think:"磚塊有好幾列、好幾行，一塊一塊複製太累了。用「重複」裡面再包「重複」，一次排完整面牆。",
+    blocks:[B("myblocks","定義 [產生磚塊]","hat"),B("control","重複 [4] 次","c",[B("control","重複 [5] 次","c",[B("control","建立 [自己的 ▾] 分身")])]),B("control","建立 [自己的 ▾] 分身")],
+    steps:["建立自訂積木「產生磚塊」。","裡面放「重複 4 次」（列），裡面再包「重複 5 次」（行）。","最裡面放「建立自己的分身」，每建立一塊就移動 x；換列時移動 y。","磚塊本體記得先隱藏，只讓分身顯示。"],
+    stack:[B("myblocks","定義 [產生磚塊]","hat"),
+      B("control","重複 [4] 次","c",[B("control","重複 [5] 次","c",[
+        B("control","建立 [自己的 ▾] 分身"),B("motion","將 x 座標改變 [60]")]),
+        B("motion","將 y 座標改變 [-30]")])],
+    test:function(F){return F.hasOp("procedures_definition")&&F.hasOp("control_create_clone_of")&&F.nestedRepeat();}},
+   {id:"cloneCount",t:"分身計數、顏色特效、座標遞增排磚",
+    think:"要知道還剩幾塊磚，需要一個「分身」變數來數。每一塊磚顏色不一樣、位置往右移，畫面才整齊好看。",
+    blocks:[B("data","將 [分身 ▾] 改變 [1]"),B("looks","將 [顏色 ▾] 特效改變 [25]"),B("motion","將 x 座標改變 [60]"),B("motion","將 y 座標改變 [-30]")],
+    steps:["建立「分身」變數，每建立一塊磚就改變 1。","建立分身前用紫色「顏色特效改變」，每列顏色不同。","x 座標每次加一格寬度，換列時 y 往下移。"],
+    test:function(F){return F.changeVar(["分身"],"1")&&F.hasOp("looks_changeeffectby")&&
+      F.hasAnyOp(["motion_changexby","motion_changeyby"]);}},
+   {id:"cloneHit",t:"磚塊分身被球打到：隱藏、得分 +1、分身 −1、音效",
+    think:"分身出生後要一直檢查有沒有被球打到。打到的時候要消失、加分、剩餘磚塊少一塊。",
+    blocks:[B("control","當分身產生","hat"),B("looks","顯示"),B("control","重複無限次","c",[B("control","如果 ⟨碰到 [紅球 ▾]？⟩ 那麼","c")]),
+      B("data","將 [得分 ▾] 改變 [1]"),B("data","將 [分身 ▾] 改變 [-1]"),B("sound","播放音效 [打到磚塊 ▾]")],
+    steps:["磚塊程式開頭放橘色「當分身產生」，先「顯示」。","接重複無限次，裡面「如果碰到紅球」：隱藏、得分改變 1、分身改變 -1、播放音效。"],
+    stack:[B("control","當分身產生","hat"),B("looks","顯示"),
+      B("control","重複無限次","c",[B("control","如果 ⟨碰到紅球？⟩ 那麼","c",[
+        B("looks","隱藏"),B("data","將 [得分 ▾] 改變 [1]"),
+        B("data","將 [分身 ▾] 改變 [-1]"),B("sound","播放音效 [打到磚塊 ▾]")])])],
+    test:function(F){return F.hasOp("control_start_as_clone")&&F.changeVar(["得分","分數"],"1")&&
+      F.changeVar(["分身"],"-1");}},
+   {id:"regenerate",t:"磚塊全部打完（分身 = 0）時重新產生磚塊",
+    think:"牆打完了，遊戲不要停下來。怎麼知道打完了？看分身變數是不是變成 0。",
+    blocks:[B("control","如果 ⟨分身 = [0]⟩ 那麼","c",[B("myblocks","產生磚塊")])],
+    steps:["在磚塊或舞台的迴圈裡檢查：如果分身 = 0，就再呼叫一次「產生磚塊」。"],
+    stack:[B("control","重複無限次","c",[B("control","如果 ⟨分身 = 0⟩ 那麼","c",[B("myblocks","產生磚塊")])])],
+    test:function(F){return F.compareVar(["分身"],["operator_equals"])&&F.hasOp("procedures_call");}},
+   {id:"timer",t:"得分與時間初始化，倒數到 0 廣播結束",
+    think:"比賽有時間限制（例如 15 秒）。時間一到，要廣播結束並停止全部。",
+    blocks:[B("data","將 [得分 ▾] 設為 [0]"),B("data","將 [時間 ▾] 設為 [15]"),
+      B("control","重複無限次","c",[B("control","等待 [1] 秒"),B("data","將 [時間 ▾] 改變 [-1]")]),
+      B("event","廣播 [結束 ▾]"),B("control","停止 [全部 ▾]","cap")],
+    steps:["綠旗時得分設為 0、時間設為 15（或你定的秒數）。","倒數迴圈每秒時間改變 -1；時間變成 0 時廣播「結束」並停止全部。"],
+    stack:[B("event","當 ⚑ 被點擊","hat"),B("data","將 [得分 ▾] 設為 [0]"),B("data","將 [時間 ▾] 設為 [15]"),
+      B("control","重複無限次","c",[B("control","等待 [1] 秒"),B("data","將 [時間 ▾] 改變 [-1]"),
+      B("control","如果 ⟨時間 = 0⟩ 那麼","c",[B("event","廣播 [結束 ▾]"),B("control","停止 [全部 ▾]","cap")])])],
+    test:function(F){return F.setVar(["得分","分數"],"0")&&F.changeVar(["時間","秒"],"-1")&&F.broadcastSend();}},
+   {id:"failShow",t:"失敗角色平常隱藏，收到廣播「結束」才顯示",
+    think:"失敗畫面一開始不能出現，要等遊戲結束的廣播來了才跳出來。",
+    blocks:[B("event","當 ⚑ 被點擊","hat"),B("looks","隱藏"),B("event","當接收到 [結束 ▾]","hat"),B("looks","顯示")],
+    steps:["失敗角色：綠旗 → 隱藏。","另外一串：黃色「當接收到結束」→ 顯示。"],
+    stack:[B("event","當 ⚑ 被點擊","hat"),B("looks","隱藏")],
+    test:function(F){return F.hasOp("event_whenbroadcastreceived")&&F.opIn(["失敗"],"looks_show")||
+      (F.hasOp("event_whenbroadcastreceived")&&F.hasOp("looks_show"));}},
+   {id:"digits",t:"拾位數／個位數用商和餘數顯示兩位分數",
+    think:"得分 23 要顯示成「2」和「3」兩個數字。23 除以 10 的商是 2、餘數是 3，這就是拾位數和個位數。",
+    blocks:[B("operators","[得分] / [10]","reporter"),B("operators","[得分] 除以 [10] 的餘數","reporter"),
+      B("looks","換成 [拾位數造型 ▾] 造型")],
+    steps:["拾位數角色：重複無限次，換成「得分 / 10 的商」對應的數字造型（用綠色除法積木，記得取整數部分）。","個位數角色：換成「得分除以 10 的餘數」對應的造型。","兩個角色各準備 0 到 9 的造型，造型名稱和數字對好。"],
+    stack:[B("control","重複無限次","c",[B("looks","換成 [得分 / 10 的商] 造型")])],
+    test:function(F){return F.hasOp("operator_divide")&&F.hasOp("operator_mod");}},
+   {id:"sounds",t:"打到磚塊音效＋背景音樂循環",
+    think:"打到磚塊要有聲音回饋，背景音樂讓遊戲更熱鬧。背景音樂要另外開一串重複播放。",
+    blocks:[B("sound","播放音效 [打到磚塊 ▾]"),B("control","重複無限次","c",[B("sound","播放音效 [背景音樂 ▾] 直到結束")])],
+    steps:["磚塊被打到的「如果」裡放打擊音效。","背景音樂另外開一串：綠旗 → 重複無限次 → 播放音效直到結束。"],
+    test:function(F){return F.soundKinds>=2||(F.countOp("sound_play")+F.countOp("sound_playuntildone")>=2);}}
+  ]
+};
+ASSIGNMENTS["free"]={
+  code:"自由",name:"自由創作",
+  goal:"用通用面向檢查你的作品：開始方式、互動、計分、聲音和程式整理。",
+  url:"",
+  overview:["按綠旗就能開始玩","有重複和判斷，遊戲會動起來","有變數計分或計時","有音效和造型變化"],
+  bonus:["加一個自訂積木，把重複的程式包起來","用廣播讓角色互相通知","加開始畫面和結束畫面，作品更完整"],
+  checks:[
+   {id:"flag",t:"按綠旗開始",
+    think:"玩家打開作品，第一件事是按綠旗。你的程式有沒有從綠旗開始？",
+    blocks:[B("event","當 ⚑ 被點擊","hat")],
+    steps:["每個角色的主要程式，開頭都放黃色「當綠旗被點擊」。"],
+    test:function(F){return F.hasOp("event_whenflagclicked");}},
+   {id:"loop",t:"有重複，讓畫面一直動",
+    think:"動畫和遊戲都需要「一直做同一件事」。哪個橘色積木可以重複無限次？",
+    blocks:[B("control","重複無限次","c",[B("motion","移動 [10] 點")])],
+    steps:["把要一直做的動作放進「重複無限次」裡面。"],
+    test:function(F){return F.hasOp("control_forever");}},
+   {id:"if",t:"有判斷，會依情況做不同的事",
+    think:"碰到東西、按到鍵、得分達標……程式要會「如果…那麼…」做決定。",
+    blocks:[B("control","如果 ⟨條件⟩ 那麼","c"),B("sensing","碰到 [滑鼠游標 ▾]？","boolean")],
+    steps:["放橘色「如果…那麼」，條件用淺藍色偵測積木，裡面放要發生的事。"],
+    test:function(F){return F.hasAnyOp(["control_if","control_if_else"]);}},
+   {id:"var",t:"有變數計分或計時",
+    think:"分數、時間、生命……這些會變的數字要用變數記下來，還可以顯示在舞台上。",
+    blocks:[B("data","將 [分數 ▾] 設為 [0]"),B("data","將 [分數 ▾] 改變 [1]")],
+    steps:["在深橘色「變數」分類建立變數，開始時設為 0，成功時改變 1。"],
+    test:function(F){return F.anyVar([""])||F.hasAnyOp(["data_setvariableto","data_changevariableby"]);}},
+   {id:"sound",t:"有音效",
+    think:"有聲音的作品感覺完全不一樣。成功、失敗、背景音樂，至少加一種。",
+    blocks:[B("sound","播放音效 [喵 ▾]")],
+    steps:["點角色的「音效」分頁選一個聲音，再用粉紅色「播放音效」積木播放。"],
+    test:function(F){return F.hasAnyOp(["sound_play","sound_playuntildone"]);}},
+   {id:"costume",t:"有造型或背景變化",
+    think:"角色換造型、背景切換，畫面才會活起來。",
+    blocks:[B("looks","下一個造型"),B("looks","換成 [背景2 ▾] 背景")],
+    steps:["幫角色加第二個造型，用紫色「下一個造型」或「換成造型」切換。"],
+    test:function(F){return F.hasAnyOp(["looks_nextcostume","looks_switchcostumeto","looks_switchbackdropto"]);}},
+   {id:"organize",t:"用廣播或自訂積木整理程式",
+    think:"角色之間要互相通知，或同一組動作要用很多次，廣播和自訂積木可以讓程式更整齊。",
+    blocks:[B("event","廣播 [開始 ▾]"),B("myblocks","定義 [我的積木]","hat")],
+    steps:["重複的動作做成自訂積木；要通知其他角色時用「廣播」。"],
+    test:function(F){return F.hasAnyOp(["event_broadcast","event_broadcastandwait","procedures_definition"]);}}
+  ]
+};
+var ORDER=["auto","02","03","04","06","free"];
+</script>
+<script>
+"use strict";
+/* ================= unzip .sb3 (project.json) ================= */
+function findProjectEntry(buf){
+  var view=new DataView(buf),bytes=new Uint8Array(buf);
+  // central directory
+  for(var i=bytes.length-22;i>=0;i--){
+    if(view.getUint32(i,true)===0x06054b50){
+      var count=view.getUint16(i+10,true),off=view.getUint32(i+16,true);
+      for(var n=0;n<count;n++){
+        if(view.getUint32(off,true)!==0x02014b50)break;
+        var method=view.getUint16(off+10,true);
+        var compSize=view.getUint32(off+20,true);
+        var nameLen=view.getUint16(off+28,true);
+        var extraLen=view.getUint16(off+30,true);
+        var commentLen=view.getUint16(off+32,true);
+        var localOff=view.getUint32(off+42,true);
+        var name=new TextDecoder().decode(bytes.slice(off+46,off+46+nameLen));
+        if(/(^|\/)project\.json$/.test(name)){
+          var lNameLen=view.getUint16(localOff+26,true);
+          var lExtraLen=view.getUint16(localOff+28,true);
+          var dataStart=localOff+30+lNameLen+lExtraLen;
+          return{method:method,data:bytes.slice(dataStart,dataStart+compSize)};
+        }
+        off+=46+nameLen+extraLen+commentLen;
+      }
+      break;
+    }
+  }
+  // fallback: scan local headers
+  var pos=0;
+  while(pos+30<=bytes.length&&view.getUint32(pos,true)===0x04034b50){
+    var m=view.getUint16(pos+8,true),cs=view.getUint32(pos+18,true);
+    var nl=view.getUint16(pos+26,true),el=view.getUint16(pos+28,true);
+    var nm=new TextDecoder().decode(bytes.slice(pos+30,pos+30+nl));
+    var ds=pos+30+nl+el;
+    if(/(^|\/)project\.json$/.test(nm))return{method:m,data:bytes.slice(ds,ds+cs)};
+    if(cs===0)break;
+    pos=ds+cs;
+  }
+  return null;
+}
+function entryText(entry){
+  if(entry.method===0)return Promise.resolve(new TextDecoder().decode(entry.data));
+  if(entry.method===8){
+    if(typeof DecompressionStream==="undefined")
+      return Promise.reject(new Error("這個瀏覽器太舊，無法解開 .sb3。請用 Chrome 或 Edge 再試一次。"));
+    var stream=new Blob([entry.data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Response(stream).text();
+  }
+  return Promise.reject(new Error("這個 .sb3 的壓縮方式無法讀取，請在 Scratch 重新下載一次。"));
+}
+/* ================= UI state ================= */
+var selected="auto";
+var lastPct={};
+var lastReport=null;
+var $=function(id){return document.getElementById(id);};
+function buildAssignButtons(){
+  var labels={auto:["AUTO","自動判讀"]};
+  ORDER.forEach(function(code){
+    if(code!=="auto")labels[code]=[ASSIGNMENTS[code].code,ASSIGNMENTS[code].name];
+  });
+  $("assignGrid").innerHTML=ORDER.map(function(code){
+    return '<button type="button" class="assign-btn" data-code="'+code+'" aria-pressed="'+(code===selected)+'">'
+      +'<span class="code">'+esc(labels[code][0])+'</span><span class="name">'+esc(labels[code][1])+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".assign-btn"),function(btn){
+    btn.addEventListener("click",function(){
+      selected=btn.getAttribute("data-code");
+      Array.prototype.forEach.call(document.querySelectorAll(".assign-btn"),function(b){
+        b.setAttribute("aria-pressed",String(b===btn));});
+    });
+  });
+}
+function buildStatic(){
+  $("heroStack").innerHTML=[
+    B("event","當 ⚑ 被點擊","hat"),
+    B("control","重複無限次","c",[B("motion","定位到 [滑鼠游標 ▾]"),
+      B("control","如果 ⟨滑鼠被按下？⟩ 那麼","c",[B("looks","換成 [打下 ▾] 造型"),B("sound","播放音效 [打到 ▾]")])])
+  ].map(renderBlock).join("");
+  $("chartGrid").innerHTML=Object.keys(CAT).map(function(k){
+    var c=CAT[k];
+    return '<div class="chart-item"><div class="cat-name"><span class="cat-dot" style="background:'+c.color+'"></span>'
+      +esc(c.name)+'（'+colorWord(k)+'）</div>'+renderBlock(B(k,c.ex,c.shape||"stack"))+'</div>';
+  }).join("");
+  $("overview").innerHTML=["02","03","04","06"].map(function(code){
+    var a=ASSIGNMENTS[code];
+    return '<div class="ov"><h3>'+esc(a.code)+" "+esc(a.name)+'</h3><p class="note">'+esc(a.goal)+'</p><ul>'
+      +a.overview.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")
+      +'</ul><a href="'+a.url+'" target="_blank" rel="noopener">看作業說明原文</a></div>';
+  }).join("");
+}
+function colorWord(k){
+  return {motion:"藍色",looks:"紫色",sound:"粉紅色",event:"黃色",control:"橘色",
+    sensing:"淺藍色",operators:"綠色",data:"深橘色",myblocks:"桃紅色"}[k]||"";
+}
+function showError(msg){
+  var box=$("errorBox");box.textContent=msg;box.classList.add("show");
+}
+function hideError(){$("errorBox").classList.remove("show");}
+function encouragement(pct){
+  if(pct>=100)return "全部完成，太厲害了！下面有加分挑戰，挑一個試試看。";
+  if(pct>=75)return "快完成了！只剩下最後幾步，一步一步來。";
+  if(pct>=45)return "做得很不錯，已經完成一半左右。先挑第一個挑戰動手吧。";
+  if(pct>0)return "很好的開始！不用一次做完，先完成第一個挑戰就好。";
+  return "沒關係，我們從第一步開始。先看第一個挑戰的提示「想一想」。";
+}
+function analyzeProject(project,filename){
+  var F=makeFeatures(project,filename);
+  var code=selected==="auto"?detectAssignment(F):selected;
+  var a=ASSIGNMENTS[code];
+  var results=a.checks.map(function(c){
+    var ok=false;
+    try{ok=!!c.test(F);}catch(e){ok=false;}
+    return{check:c,ok:ok};
+  });
+  var done=results.filter(function(r){return r.ok;});
+  var missing=results.filter(function(r){return !r.ok;});
+  var pct=Math.round(done.length/results.length*100);
+  var delta=(code in lastPct)?pct-lastPct[code]:null;
+  lastPct[code]=pct;
+  lastReport={assignment:a,filename:filename,pct:pct,done:done,missing:missing,detected:selected==="auto"};
+  renderResult(F,a,filename,pct,delta,done,missing);
+}
+function renderResult(F,a,filename,pct,delta,done,missing){
+  var el=$("result");
+  var deltaHtml="";
+  if(delta!==null&&delta>0)deltaHtml='<p><b>比上次進步了 '+delta+'%，繼續加油！</b></p>';
+  else if(delta!==null&&delta===0)deltaHtml='<p class="note">完成度和上次一樣，挑一個挑戰改改看再上傳。</p>';
+  else if(delta!==null&&delta<0)deltaHtml='<p class="note">完成度比上次少了一點，看看是不是有積木被刪掉了，不用擔心，補回來就好。</p>';
+  var html='<h2>'+esc(a.code==="自由"?"自由創作":a.code+" "+a.name)+'檢查結果</h2>'
+    +'<p class="sub">檔案：'+esc(filename)+(lastReport.detected?"（系統自動判讀為這份作業，如果不對，回去第一步自己選）":"")+'</p>'
+    +'<div class="score-row"><div class="ring" style="--p:'+pct+'"><div class="inner"><div>'
+    +'<div class="pct">'+pct+'%</div><div class="lbl">完成度</div></div></div></div>'
+    +'<div style="flex:1;min-width:220px"><h3>'+esc(encouragement(pct))+'</h3>'
+    +'<p class="note">完成了 '+done.length+' 項，還有 '+missing.length+' 個挑戰。這裡不打分數，只陪你把作品做得更好。</p>'
+    +deltaHtml+'<div class="bar"><i style="width:'+pct+'%"></i></div></div></div>';
+  if(done.length){
+    html+='<h3 class="mt">你已經做到的事</h3><div class="chips">'
+      +done.map(function(r){return '<span class="chip">'+esc(r.check.t)+'</span>';}).join("")+'</div>';
+  }
+  if(missing.length){
+    html+='<h3 class="mt">下一步挑戰（共 '+missing.length+' 個，先做第一個就好）</h3>'
+      +missing.map(function(r,i){return challengeHtml(r.check,i);}).join("");
+  }else{
+    html+='<h3 class="mt">全部挑戰都完成了</h3><p>把作品存好，準備交給老師吧。想再進步一點，可以試試下面的加分挑戰。</p>';
+  }
+  html+='<h3 class="mt">加分挑戰（做完基本款再來）</h3><ul class="bonus">'
+    +a.bonus.map(function(b){return "<li>"+esc(b)+"</li>";}).join("")+'</ul>'
+    +'<div class="row mt"><button class="btn" type="button" id="againBtn">改好後再上傳一次</button>'
+    +'<button class="btn secondary" type="button" id="reportBtn">下載我的修改清單</button></div>';
+  el.innerHTML=html;
+  el.classList.add("show");
+  Array.prototype.forEach.call(el.querySelectorAll(".hint-btn"),function(btn){
+    btn.addEventListener("click",function(){
+      var panel=document.getElementById(btn.getAttribute("data-panel"));
+      var open=panel.classList.toggle("open");
+      btn.setAttribute("aria-expanded",String(open));
+    });
+  });
+  $("againBtn").addEventListener("click",function(){
+    window.scrollTo({top:0,behavior:"smooth"});$("fileInput").click();
+  });
+  $("reportBtn").addEventListener("click",downloadReport);
+  el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function challengeHtml(c,i){
+  var uid="ch"+i;
+  var stack=c.stack||c.blocks;
+  return '<article class="challenge'+(i===0?" first":"")+'">'
+    +(i===0?'<span class="tag">先做這一個</span>':"")
+    +'<h3>'+(i+1)+'. '+esc(c.t)+'</h3>'
+    +'<div class="hint-btns" role="group" aria-label="提示層級">'
+    +'<button type="button" class="hint-btn" data-panel="'+uid+'-1" aria-expanded="'+(i===0)+'">提示 1：想一想</button>'
+    +'<button type="button" class="hint-btn" data-panel="'+uid+'-2" aria-expanded="false">提示 2：找積木</button>'
+    +'<button type="button" class="hint-btn" data-panel="'+uid+'-3" aria-expanded="false">提示 3：照著做</button></div>'
+    +'<div class="hint-panel'+(i===0?" open":"")+'" id="'+uid+'-1"><div class="lv">想一想</div><p>'+esc(c.think)+'</p></div>'
+    +'<div class="hint-panel" id="'+uid+'-2"><div class="lv">找積木（照顏色和形狀找）</div>'+findList(c.blocks)+'</div>'
+    +'<div class="hint-panel" id="'+uid+'-3"><div class="lv">照著做</div><ol class="do-steps">'
+    +c.steps.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+'</ol>'
+    +'<p class="note">拼好的樣子像這樣：</p>'+renderStack(stack)
+    +(c.note?'<p class="note">'+esc(c.note)+'</p>':"")
+    +'</div></article>';
+}
+function downloadReport(){
+  if(!lastReport)return;
+  var a=lastReport.assignment;
+  var lines=["我的 Scratch 修改清單","作業："+a.code+" "+a.name,"檔案："+lastReport.filename,
+    "完成度："+lastReport.pct+"%","","已經做到的事："];
+  lastReport.done.forEach(function(r){lines.push("✓ "+r.check.t);});
+  lines.push("","下一步挑戰：");
+  lastReport.missing.forEach(function(r,i){
+    lines.push((i+1)+". "+r.check.t);
+    lines.push("   想一想："+r.check.think);
+    r.check.steps.forEach(function(s){lines.push("   - "+s);});
+  });
+  lines.push("","加分挑戰：");
+  a.bonus.forEach(function(b){lines.push("- "+b);});
+  var blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});
+  triggerDownload(URL.createObjectURL(blob),"修改清單-"+a.name+".txt");
+}
+function triggerDownload(url,name){
+  var link=document.createElement("a");link.href=url;link.download=name;
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+}
+function handleFile(file){
+  hideError();
+  if(!file)return;
+  if(!/\.sb3$/i.test(file.name)){
+    showError("這個檔案不是 .sb3 喔。在 Scratch 按「檔案 → 下載到你的電腦」，存下來的就是 .sb3 檔。");
+    return;
+  }
+  file.arrayBuffer().then(function(buf){
+    var entry=findProjectEntry(buf);
+    if(!entry)throw new Error("讀不到這個檔案的內容，可能是檔案壞掉了。請在 Scratch 重新下載一次再上傳。");
+    return entryText(entry);
+  }).then(function(text){
+    var project;
+    try{project=JSON.parse(text);}catch(e){
+      throw new Error("讀不到這個檔案的內容，可能是檔案壞掉了。請在 Scratch 重新下載一次再上傳。");}
+    analyzeProject(project,file.name);
+  }).catch(function(err){
+    showError(err&&err.message?err.message:"讀取失敗，請再試一次。");
+  });
+}
+</script>
+<script>
+"use strict";
+/* ================= demo project (unfinished 打地鼠) ================= */
+function demoProject(){
+  var n=0;
+  function id(){return "b"+(++n);}
+  function blk(opcode,opts){
+    opts=opts||{};
+    return{id:id(),b:{opcode:opcode,next:opts.next||null,parent:opts.parent||null,
+      inputs:opts.inputs||{},fields:opts.fields||{},shadow:!!opts.shadow,topLevel:!!opts.top}};
+  }
+  function target(name,costumeCount,entries){
+    var blocks={};
+    entries.forEach(function(e){blocks[e.id]=e.b;});
+    var costumes=[];
+    for(var i=0;i<costumeCount;i++)costumes.push({name:"造型"+(i+1)});
+    return{name:name,isStage:false,costumes:costumes,sounds:[],variables:{},blocks:blocks};
+  }
+  // hammer: flag -> forever { goto mouse; if-else mousedown switch costume }
+  var menu=blk("motion_goto_menu",{shadow:true,fields:{TO:["_mouse_",null]}});
+  var go=blk("motion_goto",{inputs:{TO:[1,menu.id]}});
+  var down=blk("sensing_mousedown",{});
+  var sw1=blk("looks_switchcostumeto",{inputs:{COSTUME:[1,[10,"打下"]]}});
+  var sw2=blk("looks_switchcostumeto",{inputs:{COSTUME:[1,[10,"平常"]]}});
+  var ifElse=blk("control_if_else",{inputs:{CONDITION:[2,down.id],SUBSTACK:[2,sw1.id],SUBSTACK2:[2,sw2.id]}});
+  go.b.next=ifElse.id;
+  var forever=blk("control_forever",{inputs:{SUBSTACK:[2,go.id]}});
+  var flag=blk("event_whenflagclicked",{top:true,next:forever.id});
+  var hammer=target("槌子",2,[flag,forever,go,menu,ifElse,down,sw1,sw2]);
+  function mole(name){
+    var rnd=blk("operator_random",{inputs:{FROM:[1,[4,"1"]],TO:[1,[4,"5"]]}});
+    var wait1=blk("control_wait",{inputs:{DURATION:[3,rnd.id,[4,"1"]]}});
+    var show=blk("looks_show",{});
+    var wait2=blk("control_wait",{inputs:{DURATION:[1,[5,"1"]]}});
+    var hide=blk("looks_hide",{});
+    wait1.b.next=show.id;show.b.next=wait2.id;wait2.b.next=hide.id;
+    var fv=blk("control_forever",{inputs:{SUBSTACK:[2,wait1.id]}});
+    var fl=blk("event_whenflagclicked",{top:true,next:fv.id});
+    return target(name,2,[fl,fv,wait1,rnd,show,wait2,hide]);
+  }
+  var stage={name:"Stage",isStage:true,costumes:[{name:"背景1"}],sounds:[],variables:{},blocks:{}};
+  return{targets:[stage,hammer,mole("地鼠1"),mole("地鼠2"),mole("地鼠3"),mole("地鼠4"),mole("地鼠5")],monitors:[]};
+}
+/* ================= init ================= */
+buildAssignButtons();
+buildStatic();
+(function(){
+  var drop=$("drop"),input=$("fileInput");
+  drop.addEventListener("click",function(){input.click();});
+  drop.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click();}});
+  input.addEventListener("change",function(){
+    handleFile(input.files&&input.files[0]);input.value="";});
+  ["dragenter","dragover"].forEach(function(ev){
+    drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("drag");});});
+  ["dragleave","drop"].forEach(function(ev){
+    drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("drag");});});
+  drop.addEventListener("drop",function(e){
+    var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+    handleFile(f);
+  });
+  $("demoBtn").addEventListener("click",function(){
+    hideError();
+    selected="02";
+    Array.prototype.forEach.call(document.querySelectorAll(".assign-btn"),function(b){
+      b.setAttribute("aria-pressed",String(b.getAttribute("data-code")==="02"));});
+    analyzeProject(demoProject(),"範例-還沒做完的打地鼠.sb3");
+  });
+  $("downloadPageBtn").addEventListener("click",function(){
+    var clone=document.documentElement.cloneNode(true);
+    var res=clone.querySelector("#result");
+    if(res){res.innerHTML="";res.classList.remove("show");}
+    var err=clone.querySelector("#errorBox");
+    if(err){err.textContent="";err.classList.remove("show");}
+    var html="<!doctype html>\n"+clone.outerHTML;
+    var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+    triggerDownload(URL.createObjectURL(blob),"index.html");
+  });
+})();
+</script>
+</body>
+</html>
