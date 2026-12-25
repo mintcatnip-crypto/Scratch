@@ -219,7 +219,7 @@ section.panel.editor-panel{position:relative;left:50%;transform:translateX(-50%)
 
   <section class="panel editor-panel" id="editorPanel" aria-labelledby="editorTitle">
     <h2 id="editorTitle">第二步：在編輯器裡修改</h2>
-    <p class="sub">這是內嵌的 Scratch 相容編輯器（TurboWarp），積木、造型、音效都和 Scratch 一樣，存下來的 .sb3 檔也可以拿回 Scratch 開。還沒有作品的人，也可以直接在這裡從頭開始做。</p>
+    <p class="sub">這是內嵌的 Scratch 相容編輯器（PenguinMod），積木、造型、音效都和 Scratch 一樣，存下來的 .sb3 檔也可以拿回 Scratch 開。還沒有作品的人，也可以直接在這裡從頭開始做。編輯器裡如果看到 Scratch 沒有的額外分類，先不要用，只用你原本認識的那些積木就好。</p>
     <div class="editor-steps">
       <div class="estep"><span class="n">1</span><b>打開你的作品</b><span id="editorFileHint">把剛才上傳的 .sb3 檔拖進編輯器，或在編輯器按「檔案 → 從你的電腦載入」。</span></div>
       <div class="estep"><span class="n">2</span><b>照提示修改</b><span>對照上面的挑戰和積木顏色，一次先改一個挑戰就好。改的時候可以按綠旗試玩。</span></div>
@@ -233,12 +233,12 @@ section.panel.editor-panel{position:relative;left:50%;transform:translateX(-50%)
     </div>
     <div class="editor-frame-wrap" id="editorFrameWrap">
       <div class="editor-status" id="editorStatus" role="status">編輯器載入中，第一次開啟需要等幾秒鐘…</div>
-      <iframe id="editorFrame" title="Scratch 編輯器（TurboWarp）" allow="autoplay; fullscreen; camera; microphone" allowfullscreen></iframe>
+      <iframe id="editorFrame" title="Scratch 編輯器（PenguinMod）" allow="autoplay; fullscreen; camera; microphone" allowfullscreen></iframe>
     </div>
     <div class="row mt" id="editorTools" hidden>
       <button class="btn" type="button" id="recheckBtn">改好了，選存好的檔案再檢查</button>
       <button class="btn secondary" type="button" id="editorFullscreenBtn">編輯器全螢幕</button>
-      <a class="btn secondary" style="text-decoration:none;display:inline-block" href="https://turbowarp.org/editor?locale=zh-tw" target="_blank" rel="noopener">在新分頁開啟編輯器</a>
+      <a class="btn secondary" style="text-decoration:none;display:inline-block" href="https://studio.penguinmod.com/editor.html?locale=zh-tw" target="_blank" rel="noopener">在新分頁開啟編輯器</a>
     </div>
     <div class="warn-note">記得：編輯器裡改完一定要按「檔案 → 儲存到你的電腦」。沒有存檔就關掉頁面，修改會不見喔。</div>
   </section>
@@ -257,7 +257,9 @@ section.panel.editor-panel{position:relative;left:50%;transform:translateX(-50%)
 
   <details class="teacher">
     <summary>老師專區：把這一頁放到 GitHub Pages 給學生用</summary>
-    <p>這一頁是純前端網站，學生的 .sb3 檔在學生自己的裝置上分析，不需要伺服器、不用登入，也不會用到任何 AI 用量。頁面內嵌的編輯器是 TurboWarp（Scratch 相容編輯器），開啟編輯器需要網路連線；受瀏覽器跨網域限制，上傳的檔案無法自動載入編輯器，學生需把檔案拖進編輯器、改完存檔後再拖回來檢查。放到 GitHub Pages 的方法：</p>
+    <p>這一頁是純前端網站，學生的 .sb3 檔在學生自己的裝置上分析，不需要伺服器、不用登入，也不會用到任何 AI 用量。頁面內嵌的編輯器是 PenguinMod（TurboWarp 的分支，Scratch 相容、繁體中文介面），開啟編輯器需要網路連線；受瀏覽器跨網域限制，上傳的檔案無法自動載入編輯器，學生需把檔案拖進編輯器、改完存檔後再拖回來檢查。</p>
+    <p>為什麼不用 TurboWarp 內嵌？TurboWarp 官方只允許用 iframe 內嵌「專案播放器」，編輯器一旦被放進 iframe 就會主動擋下並顯示「Invalid TurboWarp Embed」，這不是網路或設定問題，換網址參數也繞不過去。所以內嵌改用允許內嵌的 PenguinMod；它的積木和 Scratch 相同，但多了一些 Scratch 沒有的擴充分類，請提醒學生只用原本的分類，否則存回 Scratch 可能打不開。想用 TurboWarp 的話，用新分頁開啟 https://turbowarp.org/editor 就能正常使用。</p>
+    <p>放到 GitHub Pages 的方法：</p>
     <ol class="do-steps">
       <li>按下面按鈕，下載這一頁的 <b>index.html</b>。</li>
       <li>在 GitHub 建一個新的 repository（例如 <b>scratch-scaffold</b>），把 index.html 上傳上去。</li>
@@ -1175,7 +1177,10 @@ function demoProject(){
 }
 /* ================= embedded editor ================= */
 var editorOpened=false;
-var EDITOR_URL="https://turbowarp.org/editor?locale=zh-tw";
+/* TurboWarp blocks its editor inside iframes ("Invalid TurboWarp Embed");
+   only its project player may be embedded. PenguinMod (a TurboWarp fork)
+   allows embedding and keeps the same blocks, zh-tw locale and .sb3 I/O. */
+var EDITOR_URL="https://studio.penguinmod.com/editor.html?locale=zh-tw";
 function openEditor(scroll){
   var frame=$("editorFrame");
   if(!editorOpened){
@@ -1184,8 +1189,8 @@ function openEditor(scroll){
     var loaded=false;
     frame.addEventListener("load",function(){
       loaded=true;
-      status.textContent="編輯器好了。把你的 .sb3 檔拖進編輯器，就可以開始修改。";
-      setTimeout(function(){status.hidden=true;},6000);
+      status.textContent="把你的 .sb3 檔拖進編輯器，就可以開始修改。如果編輯器畫面一直空白，請確認網路有連上，或按下方「在新分頁開啟編輯器」。";
+      setTimeout(function(){status.hidden=true;},10000);
     });
     setTimeout(function(){
       if(!loaded)status.textContent="編輯器還在載入，請確認網路有連上；如果一直空白，按下方「在新分頁開啟編輯器」試試看。";
