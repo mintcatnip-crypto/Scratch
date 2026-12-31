@@ -137,6 +137,8 @@ section.panel{background:var(--surface);border:1px solid var(--line);border-radi
 .hint-panel .lv{font-weight:900;margin-bottom:4px}
 ol.do-steps{margin:8px 0;padding-left:1.5em}
 ol.do-steps li{margin:6px 0}
+.step-photo{margin:10px 0}.step-photo img{max-width:100%;height:auto;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.step-photo figcaption{font-size:14px;color:var(--muted);margin-top:4px}
 .note{font-size:14.5px;color:var(--muted)}
 .bonus li{margin:6px 0}
 /* ---------- reference ---------- */
@@ -560,9 +562,9 @@ function detectAssignment(F){
 var ASSIGNMENTS={};
 ASSIGNMENTS["02"]={
   code:"02",name:"打地鼠",
-  goal:"用「如果…那麼…否則」讓槌子跟著滑鼠、地鼠隨機冒出來，打中要加分、有反應和音效。",
+  goal:"用「如果…那麼…否則」讓槌子跟著滑鼠、地鼠隨機冒出來，打中遊戲分數會增加、有反應和音效。",
   url:"https://com.psees.tyc.edu.tw/doku.php?id=%E8%AA%B2%E7%A8%8B:%E5%85%AD%E4%B8%8A%E7%A8%8B%E5%BC%8F%E8%AA%9E%E8%A8%80%E6%95%99%E5%AD%B8:02%E6%89%93%E5%9C%B0%E9%BC%A0",
-  overview:["背景與角色：自己畫有 5 個洞口的背景，槌子和地鼠各 2 個造型","槌子控制：跟著滑鼠，按下換打下造型、放開恢復","地鼠出現隱藏：5 隻地鼠隨機冒出、停一下又躲回去","碰撞與得分：碰到槌子而且按下才算打中，得分顯示在舞台、開始歸零、打中加分","音效設定：打到地鼠有音效，還要有獨立背景音效"],
+  overview:["背景與角色：自己畫有 5 個洞口的背景，槌子和地鼠各 2 個造型","槌子控制：跟著滑鼠，按下換打下造型、放開恢復","地鼠出現隱藏：5 隻地鼠隨機冒出、停一下又躲回去","碰撞與得分：碰到槌子而且按下才算打中，得分顯示在舞台、開始歸零、打中遊戲分數增加","音效設定：打到地鼠有音效，還要有獨立背景音效"],
   rubric:[{name:"背景與角色",pts:20},{name:"槌子控制",pts:20},{name:"地鼠出現隱藏",pts:25},{name:"碰撞與得分",pts:25},{name:"音效設定",pts:10}],
   bonus:["角色／造型創意：幫角色多做一個造型，或換成你喜歡的動物和工具","額外背景：多畫一張背景，例如開始畫面或結束畫面","文字回饋：打中時讓地鼠或槌子說一句話","圖形特效：打中時用特效積木讓地鼠變色、變透明或變大小","計時／難度：加計時變數，或讓地鼠越冒越快"],
   checks:[
@@ -626,7 +628,7 @@ ASSIGNMENTS["02"]={
     test:function(F){return F.scriptHas(["sensing_touchingobject","sensing_mousedown","looks_switchcostumeto"])&&
       (F.hasOp("operator_and")||F.scriptHas(["control_if","control_if"]));}},
    {id:"scoreVar",group:"碰撞與得分",pts:6,t:"得分變數顯示在舞台上",
-    think:"玩家要看得到自己得了幾分。變數要給所有地鼠一起加分，建立時要選「適用於所有角色」，還要勾選顯示在舞台上。",
+    think:"玩家要看得到自己得了幾分。變數要給所有地鼠一起增加遊戲分數，建立時要選「適用於所有角色」，還要勾選顯示在舞台上。",
     blocks:[B("data","將 [得分 ▾] 設為 [0]")],
     steps:["點深橘色「變數」分類，按「建立一個變數」。","名稱打「得分」，選「適用於所有角色」，按確定。","勾選「得分」前面的方框，讓分數顯示在舞台上。"],
     test:function(F){return F.stageVar(["得分","分數","score"])&&F.varVisible(["得分","分數","score"]);}},
@@ -674,7 +676,7 @@ ASSIGNMENTS["03"]={
   url:"https://com.psees.tyc.edu.tw/doku.php?id=%E8%AA%B2%E7%A8%8B:%E5%85%AD%E4%B8%8A%E7%A8%8B%E5%BC%8F%E8%AA%9E%E8%A8%80%E6%95%99%E5%AD%B8:03%E5%B0%8F%E7%8C%B4%E5%AD%90%E5%90%83%E9%A6%99%E8%95%89",
   overview:["全域變數「吃到香蕉」，開始先歸零","猴子跟著滑鼠左右移動接香蕉","香蕉從上面隨機位置掉下來","吃到和掉落都呼叫同一個自訂積木重置","吃滿 5 串說吃飽了、換過關背景"],
   rubric:[{name:"背景與角色",pts:15},{name:"主角與過關",pts:25},{name:"掉落與函式",pts:30},{name:"音效設定",pts:20},{name:"變數與初始",pts:10}],
-  bonus:["多根香蕉一起掉，過關門檻提高","加一種不能吃的水果，吃到扣分","猴子多做造型，移動或過關時換造型","額外背景：再多一張開始或結束畫面","文字回饋或圖形特效：吃到時說話、變色"],
+  bonus:["多根香蕉一起掉，過關門檻提高","加一種不能吃的水果，吃到遊戲分數減少","猴子多做造型，移動或過關時換造型","額外背景：再多一張開始或結束畫面","文字回饋或圖形特效：吃到時說話、變色"],
   checks:[
    {id:"backdrops",group:"背景與角色",pts:5,t:"有兩個背景：平常背景和過關背景",
     think:"遊戲進行中和過關之後，畫面應該不一樣。過關的背景上可以寫什麼字讓玩家知道成功了？",
@@ -693,7 +695,7 @@ ASSIGNMENTS["03"]={
     steps:["加入猴子和香蕉角色（或自己畫）。","用紫色「將尺寸設為」或拖曳，把大小調到看得清楚又不會太大。"],
     test:function(F){return F.hasSprite(["猴","monkey"])&&F.hasSprite(["香蕉","banana"]);}},
    {id:"globalVar",group:"變數與初始",pts:6,t:"全域變數「吃到香蕉」顯示在舞台上",
-    think:"分數要給所有角色一起用（香蕉加分、猴子判斷過關），建立變數時要選「適用於所有角色」還是「僅適用於這個角色」？",
+    think:"分數要給所有角色一起用（香蕉增加遊戲分數、猴子判斷過關），建立變數時要選「適用於所有角色」還是「僅適用於這個角色」？",
     blocks:[B("data","將 [吃到香蕉 ▾] 設為 [0]")],
     steps:["點深橘色「變數」分類，按「建立一個變數」。","名稱打「吃到香蕉」，選「適用於所有角色」，按確定。","勾選變數前面的方框，讓分數顯示在舞台上。"],
     test:function(F){return F.stageVar(["吃到","香蕉","分數","得分"]);}},
@@ -732,9 +734,9 @@ ASSIGNMENTS["03"]={
       B("data","將 [吃到香蕉 ▾] 改變 [1]"),B("sound","播放音效 [吃到 ▾]"),B("myblocks","從高處往下掉")])],
     test:function(F){return F.touching(["猴","monkey"])&&F.changeVar(null,"1")&&F.hasOp("procedures_call");}},
    {id:"edge",group:"掉落與函式",pts:5,t:"香蕉掉到邊緣：播掉落音效、呼叫同一個自訂積木",
-    think:"沒接到的香蕉掉到地上，也要回到上面重新掉，但不能加分。回到上面的動作和吃到時一不一樣？",
+    think:"沒接到的香蕉掉到地上，也要回到上面重新掉，但不能增加遊戲分數。回到上面的動作和吃到時一不一樣？",
     blocks:[B("control","如果 ⟨碰到 [邊緣 ▾]？⟩ 那麼","c"),B("sound","播放音效 [掉落 ▾]"),B("myblocks","從高處往下掉")],
-    steps:["再放一個「如果…那麼」，條件選「碰到邊緣？」。","裡面放掉落音效和同一個自訂積木「從高處往下掉」，不要放加分。"],
+    steps:["再放一個「如果…那麼」，條件選「碰到邊緣？」。","裡面放掉落音效和同一個自訂積木「從高處往下掉」，不要放增加遊戲分數的積木。"],
     stack:[B("control","如果 ⟨碰到邊緣？⟩ 那麼","c",[
       B("sound","播放音效 [掉落 ▾]"),B("myblocks","從高處往下掉")])],
     test:function(F){return F.touching(["_edge_","邊緣"])&&F.maxSameCall()>=2;}},
@@ -763,7 +765,7 @@ ASSIGNMENTS["03"]={
   bonusChecks:[
    {id:"bonusMulti",t:"多根香蕉：香蕉角色 2 個以上或用了分身",
     test:function(F){return F.sprites.filter(function(x){return /香蕉|banana/i.test(x.name||"");}).length>=2||F.hasOp("control_create_clone_of");}},
-   {id:"bonusMinus",t:"不能吃的水果：有扣分（變數改變 -1）",
+   {id:"bonusMinus",t:"不能吃的水果：吃到遊戲分數減少（變數改變 -1）",
     test:function(F){return F.changeVar(null,"-1");}},
    {id:"bonusCostume",t:"猴子造型創意：猴子有 2 個以上造型",
     test:function(F){return F.costumesOf(["猴","monkey"])>=2;}},
@@ -928,7 +930,7 @@ ASSIGNMENTS["06"]={
     test:function(F){return F.changeVar(["分身"],"1")&&F.hasOp("looks_changeeffectby")&&
       F.hasAnyOp(["motion_changexby","motion_changeyby"]);}},
    {id:"cloneHit",group:"分身與再生",pts:6,t:"磚塊分身被球打到：隱藏、得分 +1、分身 −1、音效",
-    think:"分身出生後要一直檢查有沒有被球打到。打到的時候要消失、加分、剩餘磚塊少一塊。",
+    think:"分身出生後要一直檢查有沒有被球打到。打到的時候要消失、遊戲分數增加、剩餘磚塊少一塊。",
     blocks:[B("control","當分身產生","hat"),B("looks","顯示"),B("control","重複無限次","c",[B("control","如果 ⟨碰到 [紅球 ▾]？⟩ 那麼","c")]),
       B("data","將 [得分 ▾] 改變 [1]"),B("data","將 [分身 ▾] 改變 [-1]"),B("sound","播放音效 [打到磚塊 ▾]")],
     steps:["磚塊程式開頭放橘色「當分身產生」，先「顯示」。","接重複無限次，裡面「如果碰到紅球」：隱藏、得分改變 1、分身改變 -1、播放音效。"],
@@ -1136,7 +1138,7 @@ function showError(msg){
 }
 function hideError(){$("errorBox").classList.remove("show");}
 function encouragement(pct){
-  if(pct>=100)return "全部完成，太厲害了！下面有加分挑戰，挑一個試試看。";
+  if(pct>=100)return "全部完成，太厲害了！下面有進階挑戰，挑一個試試看。";
   if(pct>=75)return "快完成了！只剩下最後幾步，一步一步來。";
   if(pct>=45)return "做得很不錯，已經完成一半左右。先挑第一個挑戰動手吧。";
   if(pct>0)return "很好的開始！不用一次做完，先完成第一個挑戰就好。";
@@ -1196,7 +1198,7 @@ function renderResult(F,a,filename,pct,delta,done,missing,opts){
     +'<div class="score-row"><div class="ring" style="--p:'+pct+'"><div class="inner"><div>'
     +'<div class="pct">'+pct+'%</div><div class="lbl">完成度</div></div></div></div>'
     +'<div style="flex:1;min-width:220px"><h3>'+esc(encouragement(pct))+'</h3>'
-    +'<p class="note">完成了 '+done.length+' 項，還有 '+missing.length+' 個挑戰。這裡不打分數，只陪你把作品做得更好。</p>'
+    +'<p class="note">完成了 '+done.length+' 項，還有 '+missing.length+' 個挑戰。一步一步來，陪你把作品做得更好。</p>'
     +deltaHtml+'<div class="bar"><i style="width:'+pct+'%"></i></div></div></div>'
     +groupSummaryHtml(a,done,missing);
   if(done.length){
@@ -1207,9 +1209,9 @@ function renderResult(F,a,filename,pct,delta,done,missing,opts){
     html+='<h3 class="mt">下一步挑戰（共 '+missing.length+' 個，先做第一個就好）</h3>'
       +missing.map(function(r,i){return challengeHtml(r.check,i,a.code);}).join("");
   }else{
-    html+='<h3 class="mt">全部挑戰都完成了</h3><p>把作品存好，準備交給老師吧。想再進步一點，可以試試下面的加分挑戰。</p>';
+    html+='<h3 class="mt">全部挑戰都完成了</h3><p>把作品存好，準備交給老師吧。想再進步一點，可以試試下面的進階挑戰。</p>';
   }
-  html+='<h3 class="mt">加分挑戰（做完基本款再來）</h3>'+bonusListHtml(a)
+  html+='<h3 class="mt">進階挑戰（做完基本款再來）</h3>'+bonusListHtml(a)
     +'<div class="row mt"><button class="btn" type="button" id="toEditorBtn">到編輯器裡修改（作品已自動載入）</button>'
     +'<button class="btn secondary" type="button" id="againBtn">上傳另一個檔案</button>'
     +'<button class="btn secondary" type="button" id="reportBtn">下載我的修改清單</button></div>';
@@ -1240,6 +1242,19 @@ function wireGoButtons(container){
     });
   });
 }
+
+/* 作業原頁程式照片：鍵為「作業代碼:檢查id」，值為原站圖片網址。
+   照片直接引用老師提供的作業網頁；無對應照片的檢查不列，保留積木圖示。 */
+var STEP_PHOTOS={};
+function stepPhotoHtml(c,code){
+  var src=STEP_PHOTOS[code+":"+c.id];
+  if(!src)return "";
+  var a=ASSIGNMENTS[code];
+  return '<figure class="step-photo"><img src="'+esc(src)+'" alt="作業說明中的程式照片：'+esc(c.t)+'" loading="lazy" onerror="this.parentNode.style.display=\'none\'">'
+    +'<figcaption>程式照片來自作業說明頁'
+    +(a&&a.url?'（<a href="'+a.url+'" target="_blank" rel="noopener">看作業說明原文</a>）':"")
+    +'</figcaption></figure>';
+}
 function challengeHtml(c,i,code){
   var uid="ch"+i;
   var stack=c.stack||c.blocks;
@@ -1255,6 +1270,7 @@ function challengeHtml(c,i,code){
     +'<div class="hint-panel" id="'+uid+'-2"><div class="lv">找積木（照顏色和形狀找）</div>'+findList(c.blocks)+'</div>'
     +'<div class="hint-panel" id="'+uid+'-3"><div class="lv">照著做</div><ol class="do-steps">'
     +c.steps.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+'</ol>'
+    +stepPhotoHtml(c,code)
     +'<p class="note">拼好的樣子像這樣：</p>'+renderStack(stack)
     +(c.note?'<p class="note">'+esc(c.note)+'</p>':"")
     +'</div></article>';
@@ -1270,6 +1286,7 @@ function coachItemHtml(c,i,code){
     +'<div class="lv">提示 2：找積木（照顏色和形狀找）</div>'+findList(c.blocks)
     +'<div class="lv">提示 3：照著做</div><ol class="do-steps">'
     +c.steps.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+'</ol>'
+    +stepPhotoHtml(c,code)
     +'<p class="note">拼好的樣子像這樣：</p>'+renderStack(stack)
     +(c.note?'<p class="note">'+esc(c.note)+'</p>':"")
     +'</details>';
@@ -1302,13 +1319,13 @@ function renderCoach(){
       html+='<div class="lv">下一步挑戰（先做第一個就好）</div>'
         +lastReport.missing.map(function(r,i){return coachItemHtml(r.check,i,a.code);}).join("");
     }else{
-      html+='<div class="lv">全部挑戰都完成了</div><p>把作品存好，準備交給老師吧。想再進步一點，試試下面的加分挑戰。</p>';
+      html+='<div class="lv">全部挑戰都完成了</div><p>把作品存好，準備交給老師吧。想再進步一點，試試下面的進階挑戰。</p>';
     }
     if(lastReport.done.length){
       html+='<div class="lv">你已經做到的事</div><div class="chips">'
         +lastReport.done.map(function(r){return '<span class="chip">'+esc(r.check.t)+'</span>';}).join("")+'</div>';
     }
-    html+='<details class="coach-item"><summary>加分挑戰（做完基本款再來）</summary>'
+    html+='<details class="coach-item"><summary>進階挑戰（做完基本款再來）</summary>'
       +bonusListHtml(a)+'</details>';
     html+=coachActionsHtml(true);
   }else if(selected!=="auto"&&ASSIGNMENTS[selected]){
@@ -1357,7 +1374,7 @@ function downloadReport(){
     lines.push("   想一想："+r.check.think);
     r.check.steps.forEach(function(s){lines.push("   - "+s);});
   });
-  lines.push("","加分挑戰：");
+  lines.push("","進階挑戰：");
   if(lastReport.bonusResults&&lastReport.bonusResults.length){
     lastReport.bonusResults.forEach(function(r){
       lines.push((r.ok?"✓ 已做到：":"○ 還可以試：")+r.check.t);});
