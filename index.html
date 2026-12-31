@@ -152,73 +152,10 @@ ol.do-steps li{margin:6px 0}
 details.teacher{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:6px 20px 16px}
 details.teacher summary{cursor:pointer;font-weight:900;font-size:18px;padding:12px 0;min-height:44px}
 footer{color:var(--muted);font-size:14.5px;text-align:center;margin-top:26px}
-/* ---------- embedded editor ---------- */
-body{overflow-x:hidden}
 [hidden]{display:none!important}
-section.panel.editor-panel{position:relative;left:50%;transform:translateX(-50%);
-  width:min(1440px,calc(100vw - 32px));margin-left:0;margin-right:0}
-.editor-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
-@media(max-width:860px){.editor-steps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.editor-steps{grid-template-columns:1fr}}
-.estep{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.estep .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;
-  background:var(--accent);color:#fff;font-weight:900;margin-bottom:6px}
-.estep b{display:block}
-.estep span{color:var(--muted);font-size:15px;line-height:1.55}
-.editor-frame-wrap{display:none;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.editor-frame-wrap.open{display:flex;align-items:stretch;height:min(86vh,920px);min-height:640px}
-.editor-frame-wrap:fullscreen{border:0;border-radius:0;height:100%}
-.editor-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
-.editor-status{padding:10px 16px;background:var(--surface2);color:var(--muted);font-weight:700;font-size:15px}
-#guiMount{flex:1 1 auto;min-height:0;min-width:0;position:relative;background:#fff}
-#guiMount>div{height:100%}
-.editor-frame-wrap:fullscreen #guiMount{height:auto;min-height:0;flex:1 1 auto}
-/* suggestion panel inside the integrated editor workspace */
-.coach{flex:0 0 356px;width:356px;min-height:0;overflow-y:auto;overflow-x:hidden;
-  background:var(--surface);color:var(--ink);border-left:2px solid var(--line);
-  display:flex;flex-direction:column}
-.editor-frame-wrap:fullscreen .coach{height:100%}
-.coach-head{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1.5px solid var(--line);
-  padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
-.coach-head .coach-title{flex:1;min-width:0}
-.coach-head .sub2{color:var(--muted);font-size:14px;line-height:1.45}
-.coach-toggle{appearance:none;font:inherit;font-weight:800;font-size:14.5px;min-height:44px;
-  padding:8px 14px;border-radius:999px;border:2px solid var(--accent);
-  background:var(--surface);color:var(--accent);cursor:pointer;flex:0 0 auto}
-.coach-body{padding:12px 14px 18px;min-width:0}
-.coach-body .bar{margin:8px 0 4px}
-.coach-pct{font-size:30px;font-weight:900;line-height:1.15}
-.coach details.coach-item{border:2px solid var(--line);border-radius:14px;padding:4px 14px 10px;margin:12px 0;background:var(--surface)}
-.coach details.coach-item.first{border-color:var(--warn);background:var(--warn-bg)}
-.coach details.coach-item>summary{cursor:pointer;font-weight:900;font-size:16.5px;padding:10px 0;min-height:44px;line-height:1.45}
-.coach .lv{font-weight:900;margin:12px 0 4px}
-.coach .chips{gap:6px}
-.coach .chip{font-size:13.5px;padding:4px 10px}
-.coach-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.coach-actions .btn{width:100%}
-.coach-overview{margin:8px 0;padding-left:1.3em}
-.coach-overview li{margin:6px 0}
-.coach.collapsed{flex-basis:56px;width:56px;overflow:hidden}
-.coach.collapsed .coach-body,.coach.collapsed .coach-title{display:none}
-.coach.collapsed .coach-head{flex-direction:column;align-items:center;padding:12px 6px}
-.coach.collapsed .coach-toggle{writing-mode:vertical-rl;padding:14px 8px}
-@media(max-width:980px){
-  .editor-frame-wrap.open{flex-direction:column;height:auto;min-height:0}
-  #guiMount{height:66vh;min-height:500px;flex:none}
-  .coach{flex:0 0 auto;width:auto;max-height:46vh;border-left:0;border-top:2px solid var(--line)}
-  .editor-frame-wrap:fullscreen .coach{height:auto;max-height:42%}
-  .coach.collapsed{flex-basis:auto;width:auto}
-  .coach.collapsed .coach-toggle{writing-mode:horizontal-tb;padding:8px 14px}
-}
-.go-btn{appearance:none;font:inherit;font-weight:800;font-size:15px;min-height:46px;padding:8px 18px;
-  border-radius:999px;border:2px solid var(--good);background:var(--good);color:#fff;cursor:pointer}
-.coach .go-btn{width:100%;margin:8px 0 2px}
-.editor-placeholder{border:3px dashed var(--accent);border-radius:var(--radius);background:var(--surface2);
-  padding:34px 18px;text-align:center}
-.editor-placeholder .big{font-size:23px;font-weight:900;margin:4px 0}
 .warn-note{background:var(--warn-bg);border:1px solid var(--warn);border-radius:14px;
   padding:12px 16px;margin-top:14px;font-weight:700}
-@media print{.drop,.hint-btns,.btn,details.teacher,.editor-panel{display:none!important}.hint-panel{display:block!important}
+@media print{.drop,.hint-btns,.btn,details.teacher{display:none!important}.hint-panel{display:block!important}
   body{background:#fff}section.panel{box-shadow:none}}
 </style>
 </head>
@@ -227,7 +164,7 @@ section.panel.editor-panel{position:relative;left:50%;transform:translateX(-50%)
   <div class="hero">
     <div>
       <h1>你的 Scratch 作品，<br>下一步要改哪裡？</h1>
-      <p class="lead">把你做的 <b>.sb3</b> 檔放上來，這裡會陪你一步一步檢查：先告訴你已經做到的事，再給你下一個挑戰。提示分三層，先自己想一想，真的卡住再打開下一層。上傳後作品會自動載入下方的 Scratch 編輯器，挑戰建議就顯示在編輯器裡面，邊改邊即時更新完成度，改好一鍵下載 .sb3 交作業。</p>
+      <p class="lead">把你做的 <b>.sb3</b> 檔放上來，這裡會陪你一步一步檢查：先告訴你已經做到的事，再給你下一個挑戰。提示分三層，先自己想一想，真的卡住再打開下一層。看完挑戰建議後，回到 Scratch 官方網站或你自己的編輯器修改，存成 .sb3 再上傳這裡檢查，就能看到完成度進步了多少。</p>
     </div>
     <div class="hero-card" aria-hidden="true">
       <div class="cap">積木長這樣，照顏色和形狀找就對了</div>
@@ -238,11 +175,11 @@ section.panel.editor-panel{position:relative;left:50%;transform:translateX(-50%)
   <div class="steps">
     <div class="step"><div class="num">1</div><div><b>選作業</b><span>選你正在做的那一份，或讓系統自己猜。</span></div></div>
     <div class="step"><div class="num">2</div><div><b>上傳 .sb3</b><span>在 Scratch 按「檔案 → 下載到你的電腦」存下來的檔案。</span></div></div>
-    <div class="step"><div class="num">3</div><div><b>在編輯器裡修改</b><span>作品自動載入編輯器，照著裡面的挑戰建議改，完成度即時更新。</span></div></div>
+    <div class="step"><div class="num">3</div><div><b>回去修改再上傳</b><span>照挑戰建議回 Scratch 修改，存成 .sb3 再上傳檢查。</span></div></div>
   </div>
 
   <section class="panel" aria-labelledby="pickTitle">
-    <h2 id="pickTitle">第一步：選作業</h2>
+    <h2 id="pickTitle">第一步：選作業、上傳 .sb3</h2>
     <p class="sub">不確定就選「自動判讀」，系統會看角色和積木自己判斷。</p>
     <div class="assign-grid" id="assignGrid" role="group" aria-label="選擇作業"></div>
 
@@ -261,45 +198,6 @@ section.panel.editor-panel{position:relative;left:50%;transform:translateX(-50%)
 
   <section class="panel" id="result" aria-live="polite"></section>
 
-  <section class="panel editor-panel" id="editorPanel" aria-labelledby="editorTitle">
-    <h2 id="editorTitle">第二步：在編輯器裡修改</h2>
-    <p class="sub">這是直接做進這一頁的 Scratch 編輯器（官方 Scratch 編輯器元件），積木、造型、音效都和 Scratch 一樣。上傳 .sb3 後作品會<b>自動載入編輯器</b>，不用再拖檔案；挑戰建議面板就在編輯器裡面右邊（手機在下方），你邊改、完成度邊即時更新。點挑戰的「帶我去改」，編輯器會直接跳到要改的那個角色。</p>
-    <div class="editor-steps">
-      <div class="estep"><span class="n">1</span><b>作品自動載入</b><span>在第一步上傳 .sb3（或按範例作品），它會自己出現在編輯器裡。還沒有作品也可以直接在這裡從頭開始做。</span></div>
-      <div class="estep"><span class="n">2</span><b>照建議修改</b><span>看編輯器裡面的挑戰建議，一次先改一個；點「帶我去改」跳到對應角色，改的時候可以按綠旗試玩。</span></div>
-      <div class="estep"><span class="n">3</span><b>即時再檢查</b><span>完成度會隨著你的修改自動更新，也可以隨時按「改好了，再檢查一次」，不用存檔再上傳。</span></div>
-      <div class="estep"><span class="n">4</span><b>下載交作業</b><span>改完按「下載修改好的 .sb3」，下載下來的檔案就是最終版，交給老師或拿回 Scratch 開都可以。</span></div>
-    </div>
-    <div class="editor-placeholder" id="editorPlaceholder">
-      <div class="big">Scratch 編輯器</div>
-      <p class="note">編輯器元件比較大，第一次開啟需要下載幾秒鐘（需要網路）。上傳作品後會自動開啟；用電腦或平板、把畫面放橫的會比較好操作。</p>
-      <div class="mt"><button class="btn" type="button" id="openEditorBtn">開啟編輯器</button></div>
-    </div>
-    <div class="editor-frame-wrap" id="editorFrameWrap">
-      <div class="editor-main">
-        <div class="editor-status" id="editorStatus" role="status">編輯器載入中，第一次開啟需要等幾秒鐘…</div>
-        <div id="guiMount" aria-label="Scratch 編輯器"></div>
-      </div>
-      <aside class="coach" id="editorCoach" aria-label="編輯器內的挑戰建議">
-        <div class="coach-head">
-          <div class="coach-title">
-            <h3>挑戰建議</h3>
-            <div class="sub2" id="coachSub">建議就在編輯器裡面，邊改邊看，完成度即時更新。</div>
-          </div>
-          <button class="coach-toggle" type="button" id="coachToggle" aria-expanded="true">收起</button>
-        </div>
-        <div class="coach-body" id="coachBody"></div>
-      </aside>
-    </div>
-    <div class="row mt" id="editorTools" hidden>
-      <button class="btn" type="button" id="recheckBtn">改好了，再檢查一次</button>
-      <button class="btn" type="button" id="downloadSb3Btn">下載修改好的 .sb3</button>
-      <button class="btn secondary" type="button" id="editorFullscreenBtn">編輯器全螢幕（建議一起看）</button>
-      <a class="btn secondary" style="text-decoration:none;display:inline-block" href="https://studio.penguinmod.com/editor.html?locale=zh-tw" target="_blank" rel="noopener">備用編輯器（新分頁）</a>
-    </div>
-    <div class="warn-note">記得：改完一定要按「下載修改好的 .sb3」把作品存下來。沒有下載就關掉頁面，修改會不見喔。</div>
-  </section>
-
   <section class="panel" aria-labelledby="chartTitle">
     <h2 id="chartTitle">積木顏色對照表</h2>
     <p class="sub">找積木的祕訣：<b>先找顏色 → 再看形狀 → 最後看文字</b>。在 Scratch 左邊的積木區，顏色相同的積木都住在一起。</p>
@@ -314,8 +212,7 @@ section.panel.editor-panel{position:relative;left:50%;transform:translateX(-50%)
 
   <details class="teacher">
     <summary>老師專區：把這一頁放到 GitHub Pages 給學生用</summary>
-    <p>這一頁是純前端網站，學生的 .sb3 檔在學生自己的裝置上分析，不需要伺服器、不用登入，也不會用到任何 AI 用量。編輯器是官方開源 Scratch 編輯器元件（scratch-gui）直接載入這一頁，和建議系統完整整合：上傳的作品自動載入編輯器、挑戰建議顯示在編輯器裡面並隨修改即時更新完成度、點「帶我去改」跳到對應角色、「再檢查一次」直接讀編輯器裡的最新修改、「下載修改好的 .sb3」一鍵打包交作業，學生不用再拖檔案來回。編輯器元件與角色／音效素材庫需要網路連線下載（元件來自 jsDelivr CDN，素材來自 Scratch 官方 CDN），學生的作品檔案本身不會上傳到任何地方。</p>
-    <p>為什麼不用 TurboWarp 內嵌？TurboWarp 官方只允許用 iframe 內嵌「專案播放器」，編輯器一旦被放進 iframe 就會主動擋下並顯示「Invalid TurboWarp Embed」，而且跨網域 iframe 也無法自動載入檔案或讀取修改。所以改用把開源編輯器元件做進頁面本身的完整整合版；如果學校網路擋住 CDN，編輯器下方保留了 PenguinMod 備用編輯器連結（新分頁開啟，改完存檔再上傳檢查）。</p>
+    <p>這一頁是純前端網站，學生的 .sb3 檔在學生自己的裝置上分析，不需要伺服器、不用登入，也不會用到任何 AI 用量。這一頁只負責檢查完成度與給挑戰建議（三層提示、「照著做」引用作業說明頁的程式照片）；學生看完建議後回到 Scratch 官方網站或自己的編輯器修改，存成 .sb3 再上傳檢查，也可下載修改清單帶著改。頁面本身不載入編輯器元件，開啟較快；程式照片直接引用作業說明網站，學生的作品檔案不會上傳到任何地方。</p>
     <p>放到 GitHub Pages 的方法：</p>
     <ol class="do-steps">
       <li>按下面按鈕，下載這一頁的 <b>index.html</b>。</li>
@@ -1091,7 +988,6 @@ function entryText(entry){
 var selected="auto";
 var lastPct={};
 var lastReport=null;
-var initialCoachBody=null;
 var $=function(id){return document.getElementById(id);};
 function buildAssignButtons(){
   var labels={auto:["AUTO","自動判讀"]};
@@ -1107,7 +1003,6 @@ function buildAssignButtons(){
       selected=btn.getAttribute("data-code");
       Array.prototype.forEach.call(document.querySelectorAll(".assign-btn"),function(b){
         b.setAttribute("aria-pressed",String(b===btn));});
-      if(!lastReport)renderCoach();
     });
   });
 }
@@ -1162,10 +1057,6 @@ function analyzeProject(project,filename,opts){
   var bonusResults=(a.bonusChecks||[]).map(function(b){
     var ok=false;try{ok=!!b.test(F);}catch(e){ok=false;}
     return{check:b,ok:ok};});
-  var sig=code+"|"+missing.map(function(r){return r.check.id;}).join(",")
-    +"|"+bonusResults.filter(function(r){return r.ok;}).map(function(r){return r.check.id;}).join(",");
-  if(opts.live&&sig===lastSignature)return;
-  lastSignature=sig;
   var delta=(code in lastPct)?pct-lastPct[code]:null;
   lastPct[code]=pct;
   lastReport={assignment:a,filename:filename,pct:pct,done:done,missing:missing,bonusResults:bonusResults,detected:selected==="auto"&&!opts.code};
@@ -1193,7 +1084,7 @@ function renderResult(F,a,filename,pct,delta,done,missing,opts){
   if(delta!==null&&delta>0)deltaHtml='<p><b>比上次進步了 '+delta+'%，繼續加油！</b></p>';
   else if(delta!==null&&delta===0)deltaHtml='<p class="note">完成度和上次一樣，挑一個挑戰改改看再上傳。</p>';
   else if(delta!==null&&delta<0)deltaHtml='<p class="note">完成度比上次少了一點，看看是不是有積木被刪掉了，不用擔心，補回來就好。</p>';
-  var html='<h2>'+esc(a.code==="自由"?"自由創作":a.code+" "+a.name)+'檢查結果</h2>'
+  var html='<h2>第二步：'+esc(a.code==="自由"?"自由創作":a.code+" "+a.name)+'檢查結果與挑戰建議</h2>'
     +'<p class="sub">檔案：'+esc(filename)+(lastReport.detected?"（系統自動判讀為這份作業，如果不對，回去第一步自己選）":"")+'</p>'
     +'<div class="score-row"><div class="ring" style="--p:'+pct+'"><div class="inner"><div>'
     +'<div class="pct">'+pct+'%</div><div class="lbl">完成度</div></div></div></div>'
@@ -1212,9 +1103,9 @@ function renderResult(F,a,filename,pct,delta,done,missing,opts){
     html+='<h3 class="mt">全部挑戰都完成了</h3><p>把作品存好，準備交給老師吧。想再進步一點，可以試試下面的進階挑戰。</p>';
   }
   html+='<h3 class="mt">進階挑戰（做完基本款再來）</h3>'+bonusListHtml(a)
-    +'<div class="row mt"><button class="btn" type="button" id="toEditorBtn">到編輯器裡修改（作品已自動載入）</button>'
-    +'<button class="btn secondary" type="button" id="againBtn">上傳另一個檔案</button>'
-    +'<button class="btn secondary" type="button" id="reportBtn">下載我的修改清單</button></div>';
+    +'<div class="warn-note">照上面的挑戰建議，回到 Scratch 官方網站或你自己的編輯器修改；改好後在 Scratch 按「檔案 → 下載到你的電腦」存成 .sb3，再上傳這裡檢查，完成度就會更新。</div>'
+    +'<div class="row mt"><button class="btn" type="button" id="reportBtn">下載我的修改清單</button>'
+    +'<button class="btn secondary" type="button" id="againBtn">上傳修改後的 .sb3 再檢查</button></div>';
   el.innerHTML=html;
   el.classList.add("show");
   Array.prototype.forEach.call(el.querySelectorAll(".hint-btn"),function(btn){
@@ -1227,22 +1118,10 @@ function renderResult(F,a,filename,pct,delta,done,missing,opts){
   $("againBtn").addEventListener("click",function(){
     window.scrollTo({top:0,behavior:"smooth"});$("fileInput").click();
   });
-  $("toEditorBtn").addEventListener("click",function(){openEditor(true);});
   $("reportBtn").addEventListener("click",downloadReport);
-  wireGoButtons(el);
-  renderCoach();
   if(opts&&opts.scroll===false)return;
   el.scrollIntoView({behavior:"smooth",block:"start"});
 }
-function wireGoButtons(container){
-  Array.prototype.forEach.call(container.querySelectorAll(".go-btn"),function(btn){
-    btn.addEventListener("click",function(){
-      var parts=btn.getAttribute("data-go").split(":");
-      goToCheck(parts[0],parts[1]);
-    });
-  });
-}
-
 /* 作業原頁程式照片：鍵為「作業代碼:檢查id」，值為原站圖片網址。
    照片直接引用老師提供的作業網頁；無對應照片的檢查不列，保留積木圖示。 */
 var STEP_PHOTO_BASE="https://com.psees.tyc.edu.tw/lib/exe/fetch.php?media=%E8%AA%B2%E7%A8%8B:%E5%85%AD%E4%B8%8A%E7%A8%8B%E5%BC%8F%E8%AA%9E%E8%A8%80%E6%95%99%E5%AD%B8:";
@@ -1305,8 +1184,7 @@ function challengeHtml(c,i,code){
     +'<div class="hint-btns" role="group" aria-label="提示層級">'
     +'<button type="button" class="hint-btn" data-panel="'+uid+'-1" aria-expanded="'+(i===0)+'">提示 1：想一想</button>'
     +'<button type="button" class="hint-btn" data-panel="'+uid+'-2" aria-expanded="false">提示 2：找積木</button>'
-    +'<button type="button" class="hint-btn" data-panel="'+uid+'-3" aria-expanded="false">提示 3：照著做</button>'
-    +'<button type="button" class="go-btn" data-go="'+code+':'+c.id+'">帶我去改</button></div>'
+    +'<button type="button" class="hint-btn" data-panel="'+uid+'-3" aria-expanded="false">提示 3：照著做</button></div>'
     +'<div class="hint-panel'+(i===0?" open":"")+'" id="'+uid+'-1"><div class="lv">想一想</div><p>'+esc(c.think)+'</p></div>'
     +'<div class="hint-panel" id="'+uid+'-2"><div class="lv">找積木（照顏色和形狀找）</div>'+findList(c.blocks)+'</div>'
     +'<div class="hint-panel" id="'+uid+'-3"><div class="lv">照著做</div><ol class="do-steps">'
@@ -1317,92 +1195,6 @@ function challengeHtml(c,i,code){
     +'</div></article>';
 }
 
-/* ================= suggestion panel inside the integrated editor ================= */
-function coachItemHtml(c,i,code){
-  var stack=c.stack||c.blocks;
-  return '<details class="coach-item'+(i===0?" first":"")+'" data-check="'+c.id+'"'+(i===0?" open":"")+'>'
-    +'<summary>'+(i===0?"先做這一個：":"")+(i+1)+'. '+(c.group?'【'+esc(c.group)+'】':'')+esc(c.t)+'</summary>'
-    +'<button type="button" class="go-btn" data-go="'+code+':'+c.id+'">帶我去改（跳到要改的角色）</button>'
-    +'<div class="lv">提示 1：想一想</div><p>'+esc(c.think)+'</p>'
-    +'<div class="lv">提示 2：找積木（照顏色和形狀找）</div>'+findList(c.blocks)
-    +'<div class="lv">提示 3：照著做</div><ol class="do-steps">'
-    +c.steps.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+'</ol>'
-    +stepPhotoHtml(c,code)
-    +'<p class="note">拼好的樣子像這樣：</p>'+renderStack(stack)
-    +(c.note?'<p class="note">'+esc(c.note)+'</p>':"")
-    +'</details>';
-}
-function coachActionsHtml(withReport){
-  return '<div class="coach-actions">'
-    +'<button class="btn" type="button" id="coachRecheck">改好了，再檢查一次</button>'
-    +'<button class="btn" type="button" id="coachDownload">下載修改好的 .sb3</button>'
-    +(withReport?'<button class="btn secondary" type="button" id="coachReport">下載我的修改清單</button>':"")
-    +'<button class="btn secondary" type="button" id="coachFullscreen">編輯器全螢幕（建議一起看）</button>'
-    +'</div>'
-    +'<p class="note mt">不用存檔再上傳：檢查直接讀編輯器裡的最新修改，改的時候完成度也會自動更新。全部改完按「下載修改好的 .sb3」交作業。</p>';
-}
-function renderCoach(){
-  var body=$("coachBody"),sub=$("coachSub");
-  if(!body)return;
-  var openIds={};
-  Array.prototype.forEach.call(body.querySelectorAll("details.coach-item[open][data-check]"),function(d){
-    openIds[d.getAttribute("data-check")]=true;});
-  var html="";
-  if(lastReport){
-    var a=lastReport.assignment;
-    if(sub)sub.textContent=(a.code==="自由"?"自由創作":a.code+" "+a.name)+"｜"+lastReport.filename;
-    html+='<div class="coach-pct">'+lastReport.pct+'% <span style="font-size:15px;color:var(--muted)">完成度</span></div>'
-      +'<div class="bar"><i style="width:'+lastReport.pct+'%"></i></div>'
-      +'<p class="note">完成了 '+lastReport.done.length+' 項，還有 '+lastReport.missing.length+' 個挑戰。'
-      +esc(encouragement(lastReport.pct))+'</p>'
-      +groupSummaryHtml(a,lastReport.done,lastReport.missing);
-    if(lastReport.missing.length){
-      html+='<div class="lv">下一步挑戰（先做第一個就好）</div>'
-        +lastReport.missing.map(function(r,i){return coachItemHtml(r.check,i,a.code);}).join("");
-    }else{
-      html+='<div class="lv">全部挑戰都完成了</div><p>把作品存好，準備交給老師吧。想再進步一點，試試下面的進階挑戰。</p>';
-    }
-    if(lastReport.done.length){
-      html+='<div class="lv">你已經做到的事</div><div class="chips">'
-        +lastReport.done.map(function(r){return '<span class="chip">'+esc(r.check.t)+'</span>';}).join("")+'</div>';
-    }
-    html+='<details class="coach-item"><summary>進階挑戰（做完基本款再來）</summary>'
-      +bonusListHtml(a)+'</details>';
-    html+=coachActionsHtml(true);
-  }else if(selected!=="auto"&&ASSIGNMENTS[selected]){
-    var a2=ASSIGNMENTS[selected];
-    if(sub)sub.textContent=(a2.code==="自由"?"自由創作":a2.code+" "+a2.name)+"｜先上傳作品，建議會依你的檔案更新";
-    html+='<p>'+esc(a2.goal)+'</p><div class="lv">這份作業要完成的大事</div><ul class="coach-overview">'
-      +a2.overview.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+'</ul>'
-      +'<p class="note">在第一步上傳 .sb3 後，作品會自動載入編輯器，這裡會換成專屬於你的挑戰清單和三層提示，改的時候即時更新。</p>';
-    html+=coachActionsHtml(false);
-  }else{
-    if(sub)sub.textContent="建議就在編輯器裡面，邊改邊看，完成度即時更新。";
-    html+='<p>先在第一步選作業、上傳你的 <b>.sb3</b>，作品會自動載入編輯器，專屬於你的挑戰建議就會出現在這裡，邊改邊即時更新。</p>'
-      +'<div class="lv">四份作業</div><ul class="coach-overview">'
-      +["02","03","04","06"].map(function(code){
-          var x=ASSIGNMENTS[code];
-          return "<li><b>"+esc(x.code)+" "+esc(x.name)+"</b>："+esc(x.goal)+"</li>";}).join("")
-      +'</ul><p class="note">還沒有作品也可以直接在編輯器裡從頭開始做，做一段落按「再檢查一次」就好。</p>';
-    html+=coachActionsHtml(false);
-  }
-  body.innerHTML=html;
-  Array.prototype.forEach.call(body.querySelectorAll("details.coach-item[data-check]"),function(d){
-    if(openIds[d.getAttribute("data-check")])d.open=true;});
-  wireGoButtons(body);
-  var recheck=$("coachRecheck");
-  if(recheck)recheck.addEventListener("click",recheckNow);
-  var dl=$("coachDownload");
-  if(dl)dl.addEventListener("click",downloadSb3);
-  var report=$("coachReport");
-  if(report)report.addEventListener("click",downloadReport);
-  var fs=$("coachFullscreen");
-  if(fs)fs.addEventListener("click",function(){
-    var wrap=$("editorFrameWrap");
-    if(document.fullscreenElement){document.exitFullscreen().catch(function(){});}
-    else if(wrap.requestFullscreen){wrap.requestFullscreen().catch(function(){});}
-  });
-}
 function downloadReport(){
   if(!lastReport)return;
   var a=lastReport.assignment;
@@ -1445,10 +1237,7 @@ function handleFile(file){
     var project;
     try{project=JSON.parse(r.text);}catch(e){
       throw new Error("讀不到這個檔案的內容，可能是檔案壞掉了。請在 Scratch 重新下載一次再上傳。");}
-    currentFilename=file.name;
-    pendingProject={buf:r.buf,name:file.name};
     analyzeProject(project,file.name);
-    openEditor(false);
   }).catch(function(err){
     showError(err&&err.message?err.message:"讀取失敗，請再試一次。");
   });
@@ -1457,44 +1246,6 @@ function handleFile(file){
 <script>
 "use strict";
 /* ================= demo project (unfinished 打地鼠) ================= */
-/* Demo assets: simple SVG costumes so the demo project can load
-   straight into the integrated editor like a real .sb3. */
-var DEMO_ASSETS={
-  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa":
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">'
-    +'<rect width="480" height="360" fill="#aee2ff"/>'
-    +'<rect y="210" width="480" height="150" fill="#7ec850"/>'
-    +'<ellipse cx="80" cy="255" rx="42" ry="16" fill="#5b3a1e"/>'
-    +'<ellipse cx="160" cy="255" rx="42" ry="16" fill="#5b3a1e"/>'
-    +'<ellipse cx="240" cy="255" rx="42" ry="16" fill="#5b3a1e"/>'
-    +'<ellipse cx="320" cy="255" rx="42" ry="16" fill="#5b3a1e"/>'
-    +'<ellipse cx="400" cy="255" rx="42" ry="16" fill="#5b3a1e"/></svg>',
-  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb":
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">'
-    +'<rect x="52" y="45" width="16" height="65" rx="7" fill="#b07a3f"/>'
-    +'<rect x="18" y="12" width="84" height="40" rx="14" fill="#e2543e"/>'
-    +'<rect x="18" y="12" width="84" height="14" rx="7" fill="#f0806c"/></svg>',
-  "cccccccccccccccccccccccccccccccc":
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g transform="rotate(55 60 60)">'
-    +'<rect x="52" y="45" width="16" height="65" rx="7" fill="#b07a3f"/>'
-    +'<rect x="18" y="12" width="84" height="40" rx="14" fill="#e2543e"/>'
-    +'<rect x="18" y="12" width="84" height="14" rx="7" fill="#f0806c"/></g></svg>',
-  "dddddddddddddddddddddddddddddddd":
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
-    +'<ellipse cx="50" cy="62" rx="34" ry="36" fill="#8a5a33"/>'
-    +'<ellipse cx="50" cy="74" rx="20" ry="22" fill="#e8c39a"/>'
-    +'<circle cx="38" cy="44" r="5" fill="#222"/><circle cx="62" cy="44" r="5" fill="#222"/>'
-    +'<ellipse cx="50" cy="56" rx="8" ry="6" fill="#e88ca0"/>'
-    +'<rect x="44" y="62" width="12" height="12" rx="2" fill="#fff"/></svg>',
-  "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee":
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
-    +'<ellipse cx="50" cy="62" rx="34" ry="36" fill="#8a5a33"/>'
-    +'<ellipse cx="50" cy="74" rx="20" ry="22" fill="#e8c39a"/>'
-    +'<path d="M32 38 L44 50 M44 38 L32 50" stroke="#222" stroke-width="4" stroke-linecap="round"/>'
-    +'<path d="M56 38 L68 50 M68 38 L56 50" stroke="#222" stroke-width="4" stroke-linecap="round"/>'
-    +'<ellipse cx="50" cy="58" rx="8" ry="6" fill="#e88ca0"/>'
-    +'<rect x="44" y="64" width="12" height="12" rx="2" fill="#fff"/></svg>'
-};
 function demoCostume(name,assetId,cx,cy){
   return{name:name,assetId:assetId,dataFormat:"svg",md5ext:assetId+".svg",
     rotationCenterX:cx,rotationCenterY:cy};
@@ -1560,356 +1311,10 @@ function demoProject(){
     monitors:[],extensions:[],
     meta:{semver:"3.0.0",vm:"5.0.300",agent:"scaffold-demo"}};
 }
-/* minimal stored-zip writer so the demo can be packaged as a real .sb3 */
-var CRC_TABLE=null;
-function crc32(bytes){
-  if(!CRC_TABLE){
-    CRC_TABLE=[];
-    for(var n=0;n<256;n++){var c=n;
-      for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);
-      CRC_TABLE[n]=c>>>0;}
-  }
-  var crc=0xFFFFFFFF;
-  for(var i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
-  return (crc^0xFFFFFFFF)>>>0;
-}
-function zipStore(files){
-  var enc=new TextEncoder(),chunks=[],central=[],offset=0;
-  files.forEach(function(f){
-    var name=enc.encode(f.name),crc=crc32(f.data),size=f.data.length;
-    var local=new DataView(new ArrayBuffer(30));
-    local.setUint32(0,0x04034b50,true);local.setUint16(4,20,true);
-    local.setUint32(14,crc,true);local.setUint32(18,size,true);local.setUint32(22,size,true);
-    local.setUint16(26,name.length,true);
-    chunks.push(new Uint8Array(local.buffer),name,f.data);
-    var cen=new DataView(new ArrayBuffer(46));
-    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
-    cen.setUint32(16,crc,true);cen.setUint32(20,size,true);cen.setUint32(24,size,true);
-    cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
-    central.push(new Uint8Array(cen.buffer),name);
-    offset+=30+name.length+size;
-  });
-  var centralSize=central.reduce(function(a,c){return a+c.length;},0);
-  var end=new DataView(new ArrayBuffer(22));
-  end.setUint32(0,0x06054b50,true);
-  end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
-  end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
-  return new Blob(chunks.concat(central,[new Uint8Array(end.buffer)]),
-    {type:"application/octet-stream"});
-}
-function demoSb3Buffer(){
-  var enc=new TextEncoder();
-  var files=[{name:"project.json",data:enc.encode(JSON.stringify(demoProject()))}];
-  Object.keys(DEMO_ASSETS).forEach(function(k){
-    files.push({name:k+".svg",data:enc.encode(DEMO_ASSETS[k])});
-  });
-  return zipStore(files).arrayBuffer();
-}
-function starterSb3Buffer(){
-  var enc=new TextEncoder();
-  var backdrop='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">'
-    +'<rect width="480" height="360" fill="#ffffff"/></svg>';
-  var cat='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
-    +'<path d="M22 38 L30 12 L48 28 Z" fill="#f2a541"/>'
-    +'<path d="M78 38 L70 12 L52 28 Z" fill="#f2a541"/>'
-    +'<circle cx="50" cy="56" r="36" fill="#f7b955"/>'
-    +'<circle cx="37" cy="52" r="4.5" fill="#222"/><circle cx="63" cy="52" r="4.5" fill="#222"/>'
-    +'<ellipse cx="50" cy="63" rx="6" ry="4.5" fill="#e88ca0"/>'
-    +'<path d="M38 74 Q50 82 62 74" stroke="#8a5a1e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
-  var project={targets:[
-    {name:"Stage",isStage:true,currentCostume:0,volume:100,layerOrder:0,tempo:60,
-     videoTransparency:50,videoState:"on",textToSpeechLanguage:null,
-     variables:{},lists:{},broadcasts:{},blocks:{},comments:{},
-     costumes:[demoCostume("背景1","ffffffffffffffffffffffffffffffff",240,180)],sounds:[]},
-    {name:"角色1",isStage:false,x:0,y:0,size:100,direction:90,visible:true,
-     currentCostume:0,volume:100,layerOrder:1,rotationStyle:"all around",
-     variables:{},lists:{},broadcasts:{},blocks:{},comments:{},
-     costumes:[demoCostume("造型1","11111111111111111111111111111111",50,50)],sounds:[]}
-  ],monitors:[],extensions:[],meta:{semver:"3.0.0",vm:"5.0.300",agent:"scaffold-starter"}};
-  return zipStore([
-    {name:"project.json",data:enc.encode(JSON.stringify(project))},
-    {name:"ffffffffffffffffffffffffffffffff.svg",data:enc.encode(backdrop)},
-    {name:"11111111111111111111111111111111.svg",data:enc.encode(cat)}
-  ]).arrayBuffer();
-}
-/* ================= integrated Scratch editor =================
-   The official open-source Scratch editor components (scratch-gui UMD
-   build) run inside this page, so suggestions live in the editor
-   workspace: uploaded .sb3 files auto-load via vm.loadProject, edits
-   re-check live from vm.toJSON(), challenges jump to their sprite via
-   vm.setEditingTarget, and the finished work downloads via
-   vm.saveProjectSb3(). (TurboWarp/PenguinMod iframes cannot do any of
-   this across origins; PenguinMod stays as a fallback link only.) */
-var vm=null;
-var editorState="idle"; /* idle | loading | ready | failed */
-var guiReady=false;
-var pendingProject=null;
-var pendingGo=null;
-var currentFilename=null;
-var liveTimer=null;
-var lastSignature="";
-var projectDirty=false;
-var initialPageHtml=null;
-var REACT_URL="https://cdn.jsdelivr.net/npm/react@16.14.0/umd/react.production.min.js";
-var REACT_DOM_URL="https://cdn.jsdelivr.net/npm/react-dom@16.14.0/umd/react-dom.production.min.js";
-var GUI_URL="https://cdn.jsdelivr.net/npm/scratch-gui@5.3.0/dist/scratch-gui.js";
-function setEditorStatus(msg){
-  var el=$("editorStatus");
-  if(el){el.hidden=false;el.textContent=msg;}
-}
-function loadScript(src){
-  return new Promise(function(resolve,reject){
-    var sc=document.createElement("script");
-    sc.src=src;
-    sc.onload=function(){resolve();};
-    sc.onerror=function(){reject(new Error("load failed: "+src));};
-    document.head.appendChild(sc);
-  });
-}
-function openEditor(scroll){
-  $("editorPlaceholder").hidden=true;
-  $("editorFrameWrap").classList.add("open");
-  $("editorTools").hidden=false;
-  if(scroll)$("editorPanel").scrollIntoView({behavior:"smooth",block:"start"});
-  if(editorState==="idle"||editorState==="failed"){
-    editorState="loading";
-    if(!document.querySelector("base")){
-      var base=document.createElement("base");
-      base.href="https://cdn.jsdelivr.net/npm/scratch-gui@5.3.0/dist/";
-      document.head.appendChild(base);
-    }
-    try{
-      if(!/[?&](locale|lang)=/.test(location.search))
-        history.replaceState(null,"",location.pathname+"?locale=zh-tw"+location.hash);
-    }catch(e){}
-    patchFetchWorker();
-    setEditorStatus("編輯器載入中：正在下載 Scratch 編輯器元件，第一次開啟需要等幾秒鐘…");
-    loadScript(REACT_URL)
-      .then(function(){return loadScript(REACT_DOM_URL);})
-      .then(function(){
-        window.react=window.React;
-        window["react-dom"]=window.ReactDOM;
-        return loadScript(GUI_URL);
-      })
-      .then(function(){mountGui();})
-      .catch(function(){
-        editorState="failed";
-        setEditorStatus("編輯器元件載入失敗，請確認網路有連上，再按「開啟編輯器」重試；或用下方「備用編輯器」在新分頁開啟。");
-        $("editorPlaceholder").hidden=false;
-        $("editorFrameWrap").classList.remove("open");
-      });
-  }else if(editorState==="ready"){
-    loadPendingProject();
-  }
-}
-/* scratch-storage fetches library assets through a Web Worker whose
-   chunk URL is baked as "/chunks/fetch-worker.<hash>.js", which does
-   not exist next to this page (or on the CDN), so asset loads would
-   hang forever. Substitute an equivalent Blob worker speaking the
-   same {id,url,options} -> [{id,buffer|error}] protocol. */
-var FETCH_WORKER_CODE=[
-  "self.onmessage=function(e){var d=e.data;var opts=d.options||{};",
-  "if(opts.headers&&Array.isArray(opts.headers))opts.headers=new Headers(opts.headers);",
-  "fetch(d.url,opts).then(function(r){",
-  "if(r.status===404){self.postMessage([{id:d.id,buffer:null}]);return null;}",
-  "if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();})",
-  ".then(function(buf){if(buf)self.postMessage([{id:d.id,buffer:buf}],[buf]);})",
-  ".catch(function(err){self.postMessage([{id:d.id,error:String(err&&err.message||err)}]);});};",
-  "self.postMessage({support:{fetch:typeof fetch!=='undefined'}});"
-].join("");
-function patchFetchWorker(){
-  if(window.__scaffoldWorkerPatched||typeof Worker==="undefined")return;
-  window.__scaffoldWorkerPatched=true;
-  var OrigWorker=window.Worker;
-  window.Worker=function(url,opts){
-    var u=String((url&&url.href)||url);
-    if(u.indexOf("chunks/fetch-worker")>=0){
-      var blob=new Blob([FETCH_WORKER_CODE],{type:"text/javascript"});
-      return new OrigWorker(URL.createObjectURL(blob),opts);
-    }
-    return new OrigWorker(url,opts);
-  };
-  window.Worker.prototype=OrigWorker.prototype;
-}
-function mountGui(){
-  var GUI=window.GUI;
-  if(!GUI||!GUI.default||!GUI.AppStateHOC)throw new Error("scratch-gui unavailable");
-  if(GUI.setAppElement){try{GUI.setAppElement($("guiMount"));}catch(e){}}
-  var WrappedGui=GUI.AppStateHOC(GUI.default);
-  window.ReactDOM.render(
-    window.React.createElement(WrappedGui,{
-      canEditTitle:true,
-      canManageFiles:true,
-      canCreateNew:true,
-      canChangeLanguage:true,
-      canChangeTheme:true,
-      canRemix:false,
-      canSave:false,
-      canShare:false,
-      enableCommunity:false,
-      showComingSoon:false,
-      onVmInit:onVmInit,
-      onProjectLoaded:onGuiProjectLoaded,
-      onClickLogo:function(){}
-    }),
-    $("guiMount"));
-  setEditorStatus("編輯器啟動中，正在準備舞台…");
-}
-function onVmInit(v){
-  vm=v;
-  vm.on("PROJECT_CHANGED",function(){
-    projectDirty=true;
-    scheduleLiveRecheck();
-  });
-  startInitialProject();
-}
-/* scratch-gui by itself never loads a project (that is the host app's
-   job), so load the student's uploaded work, or a blank starter. */
-function startInitialProject(){
-  var p=pendingProject;
-  pendingProject=null;
-  setEditorStatus(p?"正在把「"+p.name+"」載入編輯器…":"編輯器啟動中，正在準備舞台…");
-  Promise.resolve(p?p.buf:starterSb3Buffer())
-    .then(function(buf){return vm.loadProject(buf);})
-    .then(function(){
-      guiReady=true;
-      editorState="ready";
-      projectDirty=false;
-      if(p)currentFilename=p.name;
-      setEditorStatus(p
-        ?"「"+p.name+"」已載入編輯器。照右邊挑戰建議修改，完成度會即時更新；改完按「下載修改好的 .sb3」。"
-        :"編輯器好了，可以直接開始做；上傳 .sb3 後作品會自動載入這裡。");
-      if(pendingProject)loadPendingProject();
-      else if(pendingGo)doPendingGo();
-    })
-    .catch(function(){
-      if(p){
-        setEditorStatus("作品載入編輯器失敗，可能是檔案格式有問題。先開一個空白作品給你，檢查結果仍可參考，也可以改用編輯器「檔案 → 從你的電腦載入」再試一次。");
-        startInitialProject();
-      }else{
-        editorState="failed";
-        setEditorStatus("編輯器啟動失敗，請重新整理頁面再試一次；或用下方「備用編輯器」在新分頁開啟。");
-      }
-    });
-}
-function onGuiProjectLoaded(){
-  if(guiReady)return;
-  guiReady=true;
-  editorState="ready";
-  setEditorStatus(pendingProject
-    ?"編輯器好了，正在載入你的作品…"
-    :"編輯器好了，可以直接開始做；上傳 .sb3 後作品會自動載入這裡。");
-  loadPendingProject();
-  if(pendingGo&&!pendingProject)doPendingGo();
-}
-function loadPendingProject(){
-  if(!vm||!guiReady||!pendingProject)return;
-  var p=pendingProject;
-  pendingProject=null;
-  setEditorStatus("正在把「"+p.name+"」載入編輯器…");
-  Promise.resolve(p.buf).then(function(buf){
-    return vm.loadProject(buf);
-  }).then(function(){
-    currentFilename=p.name;
-    projectDirty=false;
-    setEditorStatus("「"+p.name+"」已載入編輯器。照右邊挑戰建議修改，完成度會即時更新；改完按「下載修改好的 .sb3」。");
-    if(pendingGo)doPendingGo();
-  }).catch(function(){
-    setEditorStatus("作品載入編輯器失敗，可能是檔案格式有問題。上面的檢查結果仍可參考，也可以改用編輯器「檔案 → 從你的電腦載入」再試一次。");
-  });
-}
-function scheduleLiveRecheck(){
-  if(!vm||!lastReport)return;
-  clearTimeout(liveTimer);
-  liveTimer=setTimeout(function(){
-    try{
-      var project=JSON.parse(vm.toJSON());
-      analyzeProject(project,currentFilename||lastReport.filename,
-        {scroll:false,live:true,code:lastReport.assignment.code});
-    }catch(e){}
-  },900);
-}
-function recheckNow(){
-  if(vm&&guiReady){
-    try{
-      analyzeProject(JSON.parse(vm.toJSON()),
-        currentFilename||(lastReport?lastReport.filename:"編輯器裡的作品"),
-        {scroll:false,code:lastReport?lastReport.assignment.code:undefined});
-      setEditorStatus("已用編輯器裡的最新修改重新檢查，完成度和挑戰建議都更新了。");
-      return;
-    }catch(e){}
-  }
-  $("fileInput").click();
-}
-function downloadSb3(){
-  if(!vm||!guiReady){openEditor(true);return;}
-  setEditorStatus("正在打包修改好的 .sb3…");
-  vm.saveProjectSb3().then(function(blob){
-    var name=currentFilename||((lastReport?lastReport.assignment.name:"scratch-作品")+".sb3");
-    if(!/\.sb3$/i.test(name))name+=".sb3";
-    triggerDownload(URL.createObjectURL(blob),name);
-    projectDirty=false;
-    setEditorStatus("已下載「"+name+"」，這就是修改好的作品，可以交給老師了。");
-  }).catch(function(){
-    setEditorStatus("下載 .sb3 失敗，請改用編輯器左上角「檔案 → 儲存到你的電腦」。");
-  });
-}
-/* which sprite each challenge belongs to, for 「帶我去改」 jumps */
-var GO_TARGETS={
-  "02":{bg:"stage",roles:["槌","地鼠"],costumes:["槌"],five:["地鼠"],follow:["槌"],
-    hammerIf:["槌"],moleRandom:["地鼠"],moleHide:["地鼠"],hit:["地鼠"],
-    scoreVar:"stage",scoreZero:["槌"],scoreAdd:["地鼠"],hitSound:["地鼠"],bgSound:"stage"},
-  "03":{backdrops:"stage",resetBg:"stage",roles:["猴"],globalVar:"stage",varZero:["猴"],
-    monkeyMove:["猴"],bananaStart:["香蕉"],bananaFall:["香蕉"],catch:["香蕉"],
-    edge:["香蕉"],custom:["香蕉"],win:["猴"],sounds:"stage"},
-  "04":{bgs:"stage",roles:["準心"],buttons:["開始","說明"],crosshair:["準心"],
-    targets:["龍"],scorePlus:["龍"],scoreMinus:["蝴蝶","鳥"],init:"stage",
-    countdown:"stage",winLose:"stage",sounds:["準心"]},
-  "06":{roles:["磚"],paddle:["板"],ballMove:["球"],ballBounce:["球"],stopLine:["球"],
-    makeBricks:["磚"],cloneCount:["磚"],cloneHit:["磚"],regenerate:["磚"],
-    timer:"stage",failShow:["失敗"],digits:["拾位","十位","個位"],sounds:["磚"]},
-  "free":{}
-};
-function targetName(t){
-  return (t&&t.sprite&&t.sprite.name)||(t&&t.name)||"";
-}
-function goToCheck(code,checkId){
-  pendingGo={code:code,id:checkId};
-  var coach=$("editorCoach");
-  if(coach.classList.contains("collapsed"))$("coachToggle").click();
-  openEditor(true);
-  if(guiReady&&!pendingProject)doPendingGo();
-}
-function doPendingGo(){
-  if(!vm||!pendingGo)return;
-  var g=pendingGo;
-  pendingGo=null;
-  var kws=(GO_TARGETS[g.code]||{})[g.id];
-  var targets=(vm.runtime&&vm.runtime.targets)||[];
-  var t=null;
-  if(kws==="stage"){
-    t=targets.filter(function(x){return x.isStage;})[0];
-  }else if(kws&&kws.length){
-    t=targets.filter(function(x){
-      return !x.isStage&&kws.some(function(k){return targetName(x).indexOf(k)>=0;});
-    })[0];
-  }
-  if(!t)t=targets.filter(function(x){return !x.isStage;})[0]||targets[0];
-  if(t&&vm.setEditingTarget){
-    vm.setEditingTarget(t.id);
-    setEditorStatus("已跳到"+(t.isStage?"舞台":"角色「"+targetName(t)+"」")+"，照右邊挑戰建議改這一項就好。");
-  }
-  var item=document.querySelector('.coach-item[data-check="'+g.id+'"]');
-  if(item){item.open=true;item.scrollIntoView({behavior:"smooth",block:"nearest"});}
-}
-window.addEventListener("beforeunload",function(e){
-  if(projectDirty&&guiReady){e.preventDefault();e.returnValue="";}
-});
 /* ================= init ================= */
 buildAssignButtons();
 buildStatic();
-renderCoach();
-initialCoachBody=$("coachBody").innerHTML;
+var initialPageHtml=null;
 (function(){
   var drop=$("drop"),input=$("fileInput");
   drop.addEventListener("click",function(){input.click();});
@@ -1930,25 +1335,9 @@ initialCoachBody=$("coachBody").innerHTML;
     selected="02";
     Array.prototype.forEach.call(document.querySelectorAll(".assign-btn"),function(b){
       b.setAttribute("aria-pressed",String(b.getAttribute("data-code")==="02"));});
-    currentFilename="範例-還沒做完的打地鼠.sb3";
-    pendingProject={buf:demoSb3Buffer(),name:currentFilename};
-    analyzeProject(demoProject(),currentFilename);
-    openEditor(false);
+    analyzeProject(demoProject(),"範例-還沒做完的打地鼠.sb3");
   });
-  $("openEditorBtn").addEventListener("click",function(){openEditor(false);});
-  $("recheckBtn").addEventListener("click",recheckNow);
-  $("downloadSb3Btn").addEventListener("click",downloadSb3);
-  $("coachToggle").addEventListener("click",function(){
-    var coach=$("editorCoach");
-    var collapsed=coach.classList.toggle("collapsed");
-    this.textContent=collapsed?"挑戰建議":"收起";
-    this.setAttribute("aria-expanded",String(!collapsed));
-  });
-  $("editorFullscreenBtn").addEventListener("click",function(){
-    var wrap=$("editorFrameWrap");
-    if(wrap.requestFullscreen)wrap.requestFullscreen().catch(function(){});
-  });
-  // drop a saved .sb3 anywhere on the page (outside the editor) to re-check
+  // drop a saved .sb3 anywhere on the page to check it
   ["dragenter","dragover"].forEach(function(ev){
     window.addEventListener(ev,function(e){e.preventDefault();});});
   window.addEventListener("drop",function(e){
